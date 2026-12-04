@@ -40,49 +40,17 @@ import {
   removeDateColumnFromState,
   renameDateColumnInState,
 } from './utils/dateRules';
+import {
+  applyThemeToDocument,
+  DEFAULT_THEME_ID,
+  loadSavedCustomPrimary,
+  loadSavedTheme,
+} from './data/themes';
 import { downloadTemplateXlsx } from './utils/importExport';
 import { computeColumnTotals } from './utils/shiftClassifier';
 
-const THEME_STORAGE_KEY = 'filo_takip_theme_v1';
 const VIEW_MODE_STORAGE_KEY = 'filo_takip_view_mode_v1';
-
-const VALID_THEMES = new Set<ThemeId>([
-  'zinc-light',
-  'carbon-dark',
-  'logistics-navy',
-  'emerald-ops',
-  'tema-1',
-  'tema-2',
-  'tema-3',
-  'tema-4',
-  'tema-5',
-  'tema-6',
-  'tema-7',
-  'tema-8',
-  'tema-9',
-  'tema-10',
-]);
-
-const DARK_THEMES = new Set<ThemeId>([
-  'carbon-dark',
-  'logistics-navy',
-  'emerald-ops',
-  'tema-6',
-  'tema-7',
-  'tema-10',
-]);
-
 const VALID_MODES = new Set<ViewMode>(['compact', 'standard', 'wide', 'card']);
-
-function loadSavedTheme(): ThemeId {
-  try {
-    const raw = window.localStorage.getItem(THEME_STORAGE_KEY) as ThemeId | null;
-    if (raw && VALID_THEMES.has(raw)) return raw;
-  } catch {
-    // Ignore storage errors
-  }
-  return 'zinc-light';
-}
 
 function loadSavedViewMode(): ViewMode {
   try {
@@ -99,6 +67,7 @@ function loadSavedViewMode(): ViewMode {
 
 export default function App() {
   const [theme, setTheme] = useState<ThemeId>(loadSavedTheme);
+  const [customPrimary, setCustomPrimary] = useState<string | null>(loadSavedCustomPrimary);
   const [viewMode, setViewMode] = useState<ViewMode>(loadSavedViewMode);
   const [isUnlocked, setIsUnlocked] = useState<boolean>(isSessionUnlocked);
   const [editActor, setEditActor] = useState<EditActor | null>(getSessionActor);
@@ -162,20 +131,10 @@ export default function App() {
     onProceed: () => Promise<void>;
   } | null>(null);
 
-  // Apply theme attribute to <html> and persist
+  // Apply theme attribute, .dark class, and custom primary override to <html> and persist
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    if (DARK_THEMES.has(theme)) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // Ignore
-    }
-  }, [theme]);
+    applyThemeToDocument(theme, customPrimary);
+  }, [theme, customPrimary]);
 
   // Persist view mode
   useEffect(() => {
@@ -502,8 +461,14 @@ export default function App() {
         isUnlocked={isUnlocked}
         editActor={editActor}
         theme={theme}
+        customPrimary={customPrimary}
         viewMode={viewMode}
         onThemeChange={setTheme}
+        onCustomPrimaryChange={setCustomPrimary}
+        onResetThemeDefault={() => {
+          setTheme(DEFAULT_THEME_ID);
+          setCustomPrimary(null);
+        }}
         onViewModeChange={setViewMode}
         onToggleLock={handleToggleLock}
       />

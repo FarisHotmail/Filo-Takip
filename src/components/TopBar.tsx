@@ -5,38 +5,24 @@ import {
   LockOpen,
   RefreshCw,
   AlertTriangle,
-  Palette,
   LayoutGrid,
 } from 'lucide-react';
 import type { EditActor, SyncState, ThemeId, ViewMode } from '../types/tracking';
+import { ThemeCustomizer } from './ThemeCustomizer';
 
 interface TopBarProps {
   syncState: SyncState;
   isUnlocked: boolean;
   editActor: EditActor | null;
   theme: ThemeId;
+  customPrimary: string | null;
   viewMode: ViewMode;
   onThemeChange: (theme: ThemeId) => void;
+  onCustomPrimaryChange: (hex: string | null) => void;
+  onResetThemeDefault: () => void;
   onViewModeChange: (mode: ViewMode) => void;
   onToggleLock: () => void;
 }
-
-const THEME_OPTIONS: Array<{ id: ThemeId; label: string }> = [
-  { id: 'zinc-light', label: 'Zinc Light' },
-  { id: 'carbon-dark', label: 'Carbon Dark' },
-  { id: 'logistics-navy', label: 'Logistics Navy' },
-  { id: 'emerald-ops', label: 'Emerald Ops' },
-  { id: 'tema-1', label: 'Tema-1' },
-  { id: 'tema-2', label: 'Tema-2' },
-  { id: 'tema-3', label: 'Tema-3' },
-  { id: 'tema-4', label: 'Tema-4' },
-  { id: 'tema-5', label: 'Tema-5' },
-  { id: 'tema-6', label: 'Tema-6' },
-  { id: 'tema-7', label: 'Tema-7' },
-  { id: 'tema-8', label: 'Tema-8' },
-  { id: 'tema-9', label: 'Tema-9' },
-  { id: 'tema-10', label: 'Tema-10' },
-];
 
 const VIEW_MODES: Array<{ id: ViewMode; label: string }> = [
   { id: 'compact', label: 'Kompakt' },
@@ -50,8 +36,11 @@ export function TopBar({
   isUnlocked,
   editActor,
   theme,
+  customPrimary,
   viewMode,
   onThemeChange,
+  onCustomPrimaryChange,
+  onResetThemeDefault,
   onViewModeChange,
   onToggleLock,
 }: TopBarProps) {
@@ -175,45 +164,14 @@ export function TopBar({
             })}
           </div>
 
-          {/* Theme Selector */}
-          <div className="inline-flex items-center gap-1.5">
-            <label htmlFor="theme-select" className="sr-only">
-              Renk Paleti Seçimi
-            </label>
-            <div
-              className="inline-flex items-center border rounded-[2px] px-[3px] py-[2px]"
-              style={{
-                backgroundColor: 'var(--bg-elevated)',
-                borderColor: 'var(--border-subtle)',
-              }}
-            >
-              <Palette
-                className="w-3.5 h-3.5 mr-[2px] shrink-0"
-                style={{ color: 'var(--text-muted)' }}
-                aria-hidden="true"
-              />
-              <select
-                id="theme-select"
-                value={theme}
-                onChange={(e) => onThemeChange(e.target.value as ThemeId)}
-                className="text-[11px] font-medium bg-transparent outline-none cursor-pointer pr-[2px]"
-                style={{ color: 'var(--text-primary)' }}
-              >
-                {THEME_OPTIONS.map((opt) => (
-                  <option
-                    key={opt.id}
-                    value={opt.id}
-                    style={{
-                      backgroundColor: 'var(--bg-surface)',
-                      color: 'var(--text-primary)',
-                    }}
-                  >
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
+          {/* Theme & Color Customizer */}
+          <ThemeCustomizer
+            theme={theme}
+            customPrimary={customPrimary}
+            onThemeChange={onThemeChange}
+            onCustomPrimaryChange={onCustomPrimaryChange}
+            onResetDefault={onResetThemeDefault}
+          />
 
           {/* Edit Lock Toggle */}
           <button

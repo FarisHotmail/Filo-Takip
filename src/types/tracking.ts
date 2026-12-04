@@ -1,6 +1,6 @@
 export type RowStatus = 'normal' | 'priority' | 'warning' | 'inactive';
 
-export type ThemeId =
+export type CustomThemeId =
   | 'zinc-light'
   | 'carbon-dark'
   | 'logistics-navy'
@@ -15,6 +15,45 @@ export type ThemeId =
   | 'tema-8'
   | 'tema-9'
   | 'tema-10';
+
+export type DaisyUIThemeId =
+  | 'light'
+  | 'dark'
+  | 'cupcake'
+  | 'bumblebee'
+  | 'emerald'
+  | 'corporate'
+  | 'synthwave'
+  | 'retro'
+  | 'cyberpunk'
+  | 'valentine'
+  | 'halloween'
+  | 'garden'
+  | 'forest'
+  | 'aqua'
+  | 'lofi'
+  | 'pastel'
+  | 'fantasy'
+  | 'wireframe'
+  | 'black'
+  | 'luxury'
+  | 'dracula'
+  | 'cmyk'
+  | 'autumn'
+  | 'business'
+  | 'acid'
+  | 'lemonade'
+  | 'night'
+  | 'coffee'
+  | 'winter'
+  | 'dim'
+  | 'nord'
+  | 'sunset'
+  | 'caramellatte'
+  | 'abyss'
+  | 'silk';
+
+export type ThemeId = CustomThemeId | DaisyUIThemeId;
 
 export type ViewMode = 'compact' | 'standard' | 'wide' | 'card';
 

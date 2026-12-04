@@ -16,6 +16,45 @@
       rel="stylesheet"
     />
     <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+    <script>
+      (function () {
+        try {
+          var theme = window.localStorage.getItem('filo_takip_theme_v1');
+          var darkThemes = {
+            'carbon-dark': 1, 'logistics-navy': 1, 'emerald-ops': 1,
+            'tema-6': 1, 'tema-7': 1, 'tema-10': 1,
+            'dark': 1, 'synthwave': 1, 'halloween': 1, 'forest': 1, 'aqua': 1,
+            'black': 1, 'luxury': 1, 'dracula': 1, 'business': 1, 'night': 1,
+            'coffee': 1, 'dim': 1, 'sunset': 1, 'abyss': 1
+          };
+          var root = document.documentElement;
+          if (theme) {
+            root.setAttribute('data-theme', theme);
+            if (darkThemes[theme]) {
+              root.classList.add('dark');
+            } else {
+              root.classList.remove('dark');
+            }
+          }
+          var customPrimary = window.localStorage.getItem('filo_takip_custom_primary_v1');
+          if (customPrimary && /^#[0-9a-fA-F]{6}$/.test(customPrimary)) {
+            var c = customPrimary.slice(1);
+            var r = parseInt(c.slice(0, 2), 16) / 255;
+            var g = parseInt(c.slice(2, 4), 16) / 255;
+            var b = parseInt(c.slice(4, 6), 16) / 255;
+            var lin = function (v) { return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+            var lum = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+            var fg = lum > 0.42 ? '#09090b' : '#ffffff';
+            root.style.setProperty('--color-primary', customPrimary);
+            root.style.setProperty('--color-primary-content', fg);
+            root.style.setProperty('--p', customPrimary);
+            root.style.setProperty('--accent', customPrimary);
+            root.style.setProperty('--accent-hover', 'color-mix(in oklab, ' + customPrimary + ' 85%, ' + fg + ')');
+            root.style.setProperty('--accent-fg', fg);
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
