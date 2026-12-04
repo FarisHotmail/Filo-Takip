@@ -3,14 +3,21 @@ import { X } from 'lucide-react';
 import type { VehicleRecord } from '../types/tracking';
 
 export const AVAILABILITY_PRESETS = [
-  'SABAH',
   'AKŞAM',
   'GECE',
-  'SABAH - AKŞAM',
-  'AKŞAM - GECE',
-  'SABAH - GECE',
-  'TÜM VARDİYALAR',
-  'MÜSAİT DEĞİL',
+  'SABAH',
+  'AKŞAM-GECE-SABAH',
+  'GECE-SABAH',
+  'PAZAR',
+  'PAZARTESİ',
+  'AKŞAM-PAZAR-PAZARTESİ',
+  'PAZAR-PAZARTESİ',
+  'YOLDA',
+  'ARIZALI',
+  'BAKIMDA',
+  'MUAYENEDE',
+  'RAPORLU',
+  'İZİNLİ',
 ] as const;
 
 interface AvailabilityEditModalProps {
