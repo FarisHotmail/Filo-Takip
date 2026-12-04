@@ -89,17 +89,26 @@ export function TrackingTable({
 }: TrackingTableProps) {
   const cellPad =
     viewMode === 'compact'
-      ? 'px-[3px] py-[2px] text-[10px] leading-tight'
+      ? 'px-[3px] py-0 text-[10px] leading-[1.2]'
       : viewMode === 'wide'
-      ? 'px-[6px] py-[5px] text-xs leading-normal'
-      : 'px-[4px] py-[2px] text-[11px] leading-snug';
+      ? 'px-[6px] py-[1.5px] text-xs leading-[1.25]'
+      : 'px-[4px] py-[1px] text-[11px] leading-[1.25]';
 
   const headerPad =
     viewMode === 'compact'
-      ? 'px-[3px] py-[2px] text-[10px]'
+      ? 'px-[3px] py-[1px] text-[10px] leading-[1.2]'
       : viewMode === 'wide'
-      ? 'px-[6px] py-[5px] text-xs'
-      : 'px-[4px] py-[3px] text-[11px]';
+      ? 'px-[6px] py-[3px] text-xs leading-[1.25]'
+      : 'px-[4px] py-[2px] text-[11px] leading-[1.25]';
+
+  const actionCellPad =
+    viewMode === 'compact'
+      ? 'px-[3px] py-0 leading-none'
+      : viewMode === 'wide'
+      ? 'px-[6px] py-[1px] leading-none'
+      : 'px-[4px] py-0 leading-none';
+
+  const actionIconSize = viewMode === 'wide' ? 'w-3 h-3' : 'w-2.5 h-2.5';
 
   const selectTextSize =
     viewMode === 'compact'
@@ -173,18 +182,18 @@ export function TrackingTable({
                         onClick={() => onEditDateColumn(isoDate)}
                         aria-label={`${formatIsoToDisplay(isoDate)} tarihini düzenle`}
                         title="Tarih başlığını değiştir"
-                        className="p-[2px] rounded-[2px] opacity-75 hover:opacity-100 transition-opacity cursor-pointer"
+                        className="p-[1px] rounded-[2px] opacity-75 hover:opacity-100 transition-opacity cursor-pointer"
                       >
-                        <CalendarClock className="w-3.5 h-3.5" aria-hidden="true" />
+                        <CalendarClock className="w-3 h-3" aria-hidden="true" />
                       </button>
                       <button
                         type="button"
                         onClick={() => onDeleteDateColumn(isoDate)}
                         aria-label={`${formatIsoToDisplay(isoDate)} sütununu sil`}
                         title="Tarih sütununu sil"
-                        className="p-[2px] rounded-[2px] opacity-75 hover:opacity-100 transition-opacity cursor-pointer"
+                        className="p-[1px] rounded-[2px] opacity-75 hover:opacity-100 transition-opacity cursor-pointer"
                       >
-                        <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                        <Trash2 className="w-3 h-3" aria-hidden="true" />
                       </button>
                     </div>
                   </div>
@@ -312,7 +321,7 @@ export function TrackingTable({
                     }}
                   >
                     {isUnlocked ? (
-                      <div className="flex items-center justify-between gap-1 px-[2px] py-[1px]">
+                      <div className="flex items-center justify-between gap-1 px-[2px] py-0">
                         <select
                           aria-label={`${vehicle.plaka} müsaitlik seçimi`}
                           value={
@@ -330,7 +339,7 @@ export function TrackingTable({
                               onSelectAvailability(vehicle, next);
                             }
                           }}
-                          className={`w-full min-w-[110px] bg-transparent ${selectTextSize} font-medium outline-none cursor-pointer py-[2px]`}
+                          className={`w-full min-w-[110px] bg-transparent ${selectTextSize} leading-tight font-medium outline-none cursor-pointer py-0`}
                           style={{ color: availabilityTheme.color }}
                         >
                           <option
@@ -380,9 +389,9 @@ export function TrackingTable({
                           onClick={() => onEditAvailabilityManual(vehicle)}
                           aria-label={`${vehicle.plaka} müsaitlik elle yaz`}
                           title="Elle yaz"
-                          className="p-[2px] rounded-[2px] opacity-65 hover:opacity-100 cursor-pointer shrink-0"
+                          className="p-[1px] rounded-[2px] opacity-65 hover:opacity-100 cursor-pointer shrink-0"
                         >
-                          <Pencil className="w-3 h-3" aria-hidden="true" />
+                          <Pencil className="w-2.5 h-2.5" aria-hidden="true" />
                         </button>
                       </div>
                     ) : (
@@ -428,40 +437,40 @@ export function TrackingTable({
 
                   {/* Row Actions */}
                   <td
-                    className={`border-b text-center whitespace-nowrap ${cellPad}`}
+                    className={`border-b text-center whitespace-nowrap ${actionCellPad}`}
                     style={{
                       backgroundColor: 'var(--bg-surface)',
                       borderColor: 'var(--border-subtle)',
                     }}
                   >
-                    <div className="inline-flex items-center justify-center gap-1">
+                    <div className="flex items-center justify-center gap-1">
                       <button
                         type="button"
                         onClick={() => onEditRow(vehicle)}
                         aria-label={`${vehicle.plaka} satırını düzenle`}
                         title="Satırı düzenle"
-                        className="p-[2px] rounded-[2px] border transition-colors cursor-pointer"
+                        className="p-[1px] rounded-[2px] border transition-colors cursor-pointer"
                         style={{
                           backgroundColor: 'var(--bg-elevated)',
                           borderColor: 'var(--border-subtle)',
                           color: 'var(--text-secondary)',
                         }}
                       >
-                        <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
+                        <Pencil className={actionIconSize} aria-hidden="true" />
                       </button>
                       <button
                         type="button"
                         onClick={() => onDeleteRow(vehicle)}
                         aria-label={`${vehicle.plaka} satırını sil`}
                         title="Satırı sil"
-                        className="p-[2px] rounded-[2px] border transition-colors cursor-pointer"
+                        className="p-[1px] rounded-[2px] border transition-colors cursor-pointer"
                         style={{
                           backgroundColor: 'var(--danger-bg)',
                           borderColor: 'var(--danger-border)',
                           color: 'var(--danger-text)',
                         }}
                       >
-                        <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                        <Trash2 className={actionIconSize} aria-hidden="true" />
                       </button>
                     </div>
                   </td>
