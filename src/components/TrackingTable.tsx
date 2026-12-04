@@ -117,6 +117,20 @@ export function TrackingTable({
       ? 'text-xs'
       : 'text-[11px]';
 
+  const plakaWidthClass =
+    viewMode === 'compact'
+      ? 'w-[67px] min-w-[67px] max-w-[67px]'
+      : viewMode === 'wide'
+      ? 'w-[78px] min-w-[78px] max-w-[78px]'
+      : 'w-[72px] min-w-[72px] max-w-[72px]';
+
+  const driverColClass =
+    viewMode === 'compact'
+      ? 'md:left-[67px] w-[128px] min-w-[128px] max-w-[165px]'
+      : viewMode === 'wide'
+      ? 'md:left-[78px] w-[150px] min-w-[150px] max-w-[194px]'
+      : 'md:left-[72px] w-[136px] min-w-[136px] max-w-[176px]';
+
   return (
     <div
       className="border rounded-[4px] overflow-hidden"
@@ -137,10 +151,10 @@ export function TrackingTable({
                 color: 'var(--bg-header-text)',
               }}
             >
-              {/* Fixed Sticky PLAKA Column (max 120px) */}
+              {/* Fixed Sticky PLAKA Column */}
               <th
                 scope="col"
-                className={`sticky left-0 z-30 font-mono-tabular font-semibold tracking-wide border-r border-b w-[112px] min-w-[112px] max-w-[120px] whitespace-nowrap ${headerPad}`}
+                className={`sticky left-0 z-30 font-mono-tabular font-semibold tracking-wide border-r border-b whitespace-nowrap ${plakaWidthClass} ${headerPad}`}
                 style={{
                   backgroundColor: 'var(--bg-header)',
                   borderColor: 'var(--border-strong)',
@@ -152,7 +166,7 @@ export function TrackingTable({
               {/* Fixed SÜRÜCÜ Column */}
               <th
                 scope="col"
-                className={`md:sticky md:left-[112px] z-20 font-semibold tracking-wide border-r border-b min-w-[170px] max-w-[220px] whitespace-nowrap ${headerPad}`}
+                className={`md:sticky z-20 font-semibold tracking-wide border-r border-b whitespace-nowrap ${driverColClass} ${headerPad}`}
                 style={{
                   backgroundColor: 'var(--bg-header)',
                   borderColor: 'var(--border-strong)',
@@ -248,7 +262,7 @@ export function TrackingTable({
                   {/* Sticky PLAKA Cell */}
                   <th
                     scope="row"
-                    className={`sticky left-0 z-20 font-mono-tabular font-semibold border-r border-b w-[112px] min-w-[112px] max-w-[120px] truncate whitespace-nowrap ${cellPad}`}
+                    className={`sticky left-0 z-20 font-mono-tabular font-semibold border-r border-b truncate whitespace-nowrap ${plakaWidthClass} ${cellPad}`}
                     style={{
                       backgroundColor: rowStyle.backgroundColor,
                       color: rowStyle.color,
@@ -261,7 +275,7 @@ export function TrackingTable({
 
                   {/* SÜRÜCÜ Cell */}
                   <td
-                    className={`md:sticky md:left-[112px] z-10 font-medium border-r border-b min-w-[170px] max-w-[220px] truncate whitespace-nowrap ${cellPad}`}
+                    className={`md:sticky z-10 font-medium border-r border-b truncate whitespace-nowrap ${driverColClass} ${cellPad}`}
                     style={{
                       backgroundColor: rowStyle.backgroundColor,
                       color: rowStyle.color,
