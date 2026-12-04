@@ -69,7 +69,7 @@ export function DateColumnModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"
+      className="fixed inset-0 z-50 flex items-center justify-center p-[6px] bg-black/60"
       role="dialog"
       aria-modal="true"
       aria-labelledby="date-col-modal-title"
@@ -82,7 +82,7 @@ export function DateColumnModal({
         }}
       >
         <div
-          className="px-4 py-3 border-b flex items-center justify-between"
+          className="px-[6px] py-[5px] border-b flex items-center justify-between"
           style={{
             backgroundColor: 'var(--bg-elevated)',
             borderColor: 'var(--border-subtle)',
@@ -96,7 +96,7 @@ export function DateColumnModal({
             />
             <h2
               id="date-col-modal-title"
-              className="text-sm font-semibold"
+              className="text-xs font-semibold"
               style={{ color: 'var(--text-primary)' }}
             >
               {mode === 'add' ? 'Yeni Tarih Sütunu Ekle' : 'Tarih Sütununu Düzenle'}
@@ -106,18 +106,18 @@ export function DateColumnModal({
             type="button"
             onClick={onClose}
             aria-label="Tarih penceresini kapat"
-            className="p-1 rounded-[2px] hover:opacity-75 cursor-pointer"
+            className="p-[2px] rounded-[2px] hover:opacity-75 cursor-pointer"
             style={{ color: 'var(--text-muted)' }}
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-4 space-y-3.5">
+        <form onSubmit={handleSubmit} className="p-[6px] space-y-3.5">
           <div>
             <label
               htmlFor="date-column-input"
-              className="block text-xs font-medium mb-1.5"
+              className="block text-[11px] font-medium mb-[2px]"
               style={{ color: 'var(--text-primary)' }}
             >
               Tarih (Arka planda YYYY-MM-DD, tabloda GG.AA.YYYY)
@@ -130,7 +130,7 @@ export function DateColumnModal({
                 setDateInput(e.target.value);
                 if (error) setError('');
               }}
-              className="w-full px-3 py-2 text-xs font-mono-tabular border rounded-[2px] outline-none"
+              className="w-full px-[5px] py-[3px] text-[11px] font-mono-tabular border rounded-[2px] outline-none"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: error ? 'var(--danger)' : 'var(--border-strong)',
@@ -140,7 +140,7 @@ export function DateColumnModal({
             {error && (
               <p
                 role="alert"
-                className="mt-1.5 text-xs font-medium"
+                className="mt-[2px] text-[10px] font-medium"
                 style={{ color: 'var(--danger)' }}
               >
                 {error}
@@ -148,11 +148,11 @@ export function DateColumnModal({
             )}
           </div>
 
-          <div className="flex items-center justify-end gap-2 pt-1">
+          <div className="flex items-center justify-end gap-2 pt-[2px]">
             <button
               type="button"
               onClick={onClose}
-              className="px-3 py-1.5 text-xs font-medium border rounded-[2px] cursor-pointer"
+              className="px-[5px] py-[2px] text-[11px] font-medium border rounded-[2px] cursor-pointer"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-subtle)',
@@ -163,7 +163,7 @@ export function DateColumnModal({
             </button>
             <button
               type="submit"
-              className="px-3.5 py-1.5 text-xs font-medium rounded-[2px] cursor-pointer"
+              className="px-[6px] py-[2px] text-[11px] font-medium rounded-[2px] cursor-pointer"
               style={{
                 backgroundColor: 'var(--accent)',
                 color: 'var(--accent-fg)',

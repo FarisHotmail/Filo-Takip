@@ -82,7 +82,7 @@ export function TrackingCardList({
           >
             {/* Card Header: PLAKA + SÜRÜCÜ + Row Actions */}
             <div
-              className="px-3.5 py-2.5 border-b flex items-center justify-between gap-2"
+              className="px-[6px] py-[4px] border-b flex items-center justify-between gap-2"
               style={{
                 backgroundColor: 'var(--bg-header)',
                 borderColor: 'var(--border-strong)',
@@ -90,10 +90,10 @@ export function TrackingCardList({
               }}
             >
               <div className="min-w-0">
-                <div className="font-mono-tabular text-sm font-bold tracking-wide">
+                <div className="font-mono-tabular text-xs font-bold tracking-wide">
                   {vehicle.plaka}
                 </div>
-                <div className="text-xs opacity-85 truncate">
+                <div className="text-[10px] opacity-85 truncate">
                   {vehicle.surucu || 'Sürücü atanmadı'}
                 </div>
               </div>
@@ -103,7 +103,7 @@ export function TrackingCardList({
                   type="button"
                   onClick={() => onEditRow(vehicle)}
                   aria-label={`${vehicle.plaka} kartını düzenle`}
-                  className="p-1.5 rounded-[2px] border border-white/20 hover:bg-white/10 transition-colors cursor-pointer"
+                  className="p-[2px] rounded-[2px] border border-white/20 hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
@@ -111,7 +111,7 @@ export function TrackingCardList({
                   type="button"
                   onClick={() => onDeleteRow(vehicle)}
                   aria-label={`${vehicle.plaka} kartını sil`}
-                  className="p-1.5 rounded-[2px] border border-red-400/40 text-red-300 hover:bg-red-500/20 transition-colors cursor-pointer"
+                  className="p-[2px] rounded-[2px] border border-red-400/40 text-red-300 hover:bg-red-500/20 transition-colors cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
@@ -131,17 +131,17 @@ export function TrackingCardList({
                     type="button"
                     onClick={() => onEditCell(vehicle, isoDate)}
                     aria-label={`${vehicle.plaka} ${formatIsoToDisplay(isoDate)} kaydını düzenle`}
-                    className="w-full px-3.5 py-2 flex items-center justify-between gap-3 text-left transition-opacity hover:opacity-90 cursor-pointer border-b"
+                    className="w-full px-[6px] py-[3px] flex items-center justify-between gap-3 text-left transition-opacity hover:opacity-90 cursor-pointer border-b"
                     style={{
                       backgroundColor: cellTheme.backgroundColor,
                       color: cellTheme.color,
                       borderColor: 'var(--border-subtle)',
                     }}
                   >
-                    <span className="font-mono-tabular text-xs font-semibold shrink-0 opacity-90">
+                    <span className="font-mono-tabular text-[11px] font-semibold shrink-0 opacity-90">
                       {formatIsoToDisplay(isoDate)}
                     </span>
-                    <span className="text-xs font-medium text-right truncate">
+                    <span className="text-[11px] font-medium text-right truncate">
                       {val || <span className="opacity-40 font-normal">Boş</span>}
                     </span>
                   </button>
@@ -153,15 +153,15 @@ export function TrackingCardList({
                 type="button"
                 onClick={() => onEditAvailability(vehicle)}
                 aria-label={`${vehicle.plaka} müsaitlik durumunu düzenle`}
-                className="w-full px-3.5 py-2 flex items-center justify-between gap-3 text-left transition-opacity hover:opacity-90 cursor-pointer border-b"
+                className="w-full px-[6px] py-[3px] flex items-center justify-between gap-3 text-left transition-opacity hover:opacity-90 cursor-pointer border-b"
                 style={{
                   backgroundColor: availabilityColors.backgroundColor,
                   color: availabilityColors.color,
                   borderColor: 'var(--border-subtle)',
                 }}
               >
-                <span className="text-xs font-semibold shrink-0 opacity-90">MÜSAİTLİK</span>
-                <span className="text-xs font-medium text-right truncate">
+                <span className="text-[11px] font-semibold shrink-0 opacity-90">MÜSAİTLİK</span>
+                <span className="text-[11px] font-medium text-right truncate">
                   {availabilityVal || <span className="opacity-40 font-normal">Seçilmedi</span>}
                 </span>
               </button>
@@ -171,14 +171,14 @@ export function TrackingCardList({
                 type="button"
                 onClick={() => onEditNote(vehicle)}
                 aria-label={`${vehicle.plaka} notunu düzenle`}
-                className="w-full px-3.5 py-2 flex items-start justify-between gap-3 text-left transition-opacity hover:opacity-90 cursor-pointer"
+                className="w-full px-[6px] py-[3px] flex items-start justify-between gap-3 text-left transition-opacity hover:opacity-90 cursor-pointer"
                 style={{
                   backgroundColor: 'var(--bg-surface)',
                   color: 'var(--text-secondary)',
                 }}
               >
-                <span className="text-xs font-semibold shrink-0">NOT</span>
-                <span className="text-xs text-right line-clamp-2 break-words">
+                <span className="text-[11px] font-semibold shrink-0">NOT</span>
+                <span className="text-[11px] text-right line-clamp-2 break-words">
                   {noteVal || <span className="opacity-40">Not yok</span>}
                 </span>
               </button>

@@ -59,7 +59,7 @@ export function TopBar({
     if (syncState === 'synced') {
       return (
         <span
-          className="inline-flex items-center gap-1.5 px-2 py-1 text-[11px] font-medium rounded-[2px] border whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 px-[3px] py-[2px] text-[10px] font-medium rounded-[2px] border whitespace-nowrap shrink-0"
           style={{
             backgroundColor: 'var(--success-bg)',
             borderColor: 'var(--success-border)',
@@ -75,7 +75,7 @@ export function TopBar({
     if (syncState === 'syncing') {
       return (
         <span
-          className="inline-flex items-center gap-1.5 px-2 py-1 text-[11px] font-medium rounded-[2px] border whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 px-[3px] py-[2px] text-[10px] font-medium rounded-[2px] border whitespace-nowrap shrink-0"
           style={{
             backgroundColor: 'var(--bg-elevated)',
             borderColor: 'var(--border-strong)',
@@ -90,7 +90,7 @@ export function TopBar({
     if (syncState === 'offline-cache') {
       return (
         <span
-          className="inline-flex items-center gap-1.5 px-2 py-1 text-[11px] font-medium rounded-[2px] border whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 px-[3px] py-[2px] text-[10px] font-medium rounded-[2px] border whitespace-nowrap shrink-0"
           style={{
             backgroundColor: 'var(--warning-bg)',
             borderColor: 'var(--warning-border)',
@@ -105,7 +105,7 @@ export function TopBar({
     }
     return (
       <span
-        className="inline-flex items-center gap-1.5 px-2 py-1 text-[11px] font-medium rounded-[2px] border whitespace-nowrap shrink-0"
+        className="inline-flex items-center gap-1.5 px-[3px] py-[2px] text-[10px] font-medium rounded-[2px] border whitespace-nowrap shrink-0"
         style={{
           backgroundColor: 'var(--danger-bg)',
           borderColor: 'var(--danger-border)',
@@ -126,11 +126,11 @@ export function TopBar({
         borderColor: 'var(--border-subtle)',
       }}
     >
-      <div className="max-w-[1600px] mx-auto px-3 sm:px-5 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+      <div className="max-w-[1600px] mx-auto px-[5px] sm:px-[8px] py-[3px] sm:py-[4px] flex flex-wrap items-center justify-between gap-2 sm:gap-3">
         {/* Left: Brand + Sync Status Badge */}
         <div className="flex items-center gap-3 min-w-0">
           <h1
-            className="text-base sm:text-lg font-semibold tracking-tight whitespace-nowrap shrink-0"
+            className="text-sm sm:text-base font-semibold tracking-tight whitespace-nowrap shrink-0"
             style={{ color: 'var(--text-primary)' }}
           >
             Filo Rota Takip
@@ -142,7 +142,7 @@ export function TopBar({
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           {/* View Mode Segmented Switch */}
           <div
-            className="inline-flex items-center p-0.5 border rounded-[2px]"
+            className="inline-flex items-center p-[1px] border rounded-[2px]"
             style={{
               backgroundColor: 'var(--bg-elevated)',
               borderColor: 'var(--border-subtle)',
@@ -151,7 +151,7 @@ export function TopBar({
             aria-label="Görünüm Modu"
           >
             <LayoutGrid
-              className="w-3.5 h-3.5 mx-1.5 hidden sm:block shrink-0"
+              className="w-3.5 h-3.5 mx-[2px] hidden sm:block shrink-0"
               style={{ color: 'var(--text-muted)' }}
               aria-hidden="true"
             />
@@ -163,7 +163,7 @@ export function TopBar({
                   type="button"
                   onClick={() => onViewModeChange(mode.id)}
                   aria-pressed={active}
-                  className="px-2 py-1 text-xs font-medium rounded-[2px] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="px-[3px] py-[2px] text-[11px] font-medium rounded-[2px] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   style={{
                     backgroundColor: active ? 'var(--accent)' : 'transparent',
                     color: active ? 'var(--accent-fg)' : 'var(--text-secondary)',
@@ -181,14 +181,14 @@ export function TopBar({
               Renk Paleti Seçimi
             </label>
             <div
-              className="inline-flex items-center border rounded-[2px] px-2 py-1"
+              className="inline-flex items-center border rounded-[2px] px-[3px] py-[2px]"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-subtle)',
               }}
             >
               <Palette
-                className="w-3.5 h-3.5 mr-1.5 shrink-0"
+                className="w-3.5 h-3.5 mr-[2px] shrink-0"
                 style={{ color: 'var(--text-muted)' }}
                 aria-hidden="true"
               />
@@ -196,7 +196,7 @@ export function TopBar({
                 id="theme-select"
                 value={theme}
                 onChange={(e) => onThemeChange(e.target.value as ThemeId)}
-                className="text-xs font-medium bg-transparent outline-none cursor-pointer pr-1"
+                className="text-[11px] font-medium bg-transparent outline-none cursor-pointer pr-[2px]"
                 style={{ color: 'var(--text-primary)' }}
               >
                 {THEME_OPTIONS.map((opt) => (
@@ -219,7 +219,7 @@ export function TopBar({
           <button
             type="button"
             onClick={onToggleLock}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-[2px] border transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-[4px] py-[2px] text-[11px] font-medium rounded-[2px] border transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             style={
               isUnlocked
                 ? {

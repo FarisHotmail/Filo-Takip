@@ -21,7 +21,7 @@ export function DateEvictionModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65"
+      className="fixed inset-0 z-50 flex items-center justify-center p-[6px] bg-black/65"
       role="dialog"
       aria-modal="true"
       aria-labelledby="eviction-modal-title"
@@ -34,7 +34,7 @@ export function DateEvictionModal({
         }}
       >
         <div
-          className="px-4 py-3 border-b flex items-center justify-between"
+          className="px-[6px] py-[5px] border-b flex items-center justify-between"
           style={{
             backgroundColor: 'var(--danger-bg)',
             borderColor: 'var(--danger-border)',
@@ -43,7 +43,7 @@ export function DateEvictionModal({
         >
           <div className="flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <h2 id="eviction-modal-title" className="text-sm font-semibold">
+            <h2 id="eviction-modal-title" className="text-xs font-semibold">
               4 Tarih Sütunu Sınırı — Kalıcı Silme Onayı
             </h2>
           </div>
@@ -51,13 +51,13 @@ export function DateEvictionModal({
             type="button"
             onClick={onCancel}
             aria-label="Onay penceresini kapat"
-            className="p-1 rounded-[2px] hover:opacity-75 cursor-pointer"
+            className="p-[2px] rounded-[2px] hover:opacity-75 cursor-pointer"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="p-4 space-y-3.5 text-xs">
+        <div className="p-[6px] space-y-3.5 text-[11px]">
           <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
             Tabloda aynı anda en fazla <strong className="font-semibold">4 tarih sütunu</strong>{' '}
             bulunabilir. Yeni tarih (
@@ -78,16 +78,16 @@ export function DateEvictionModal({
             {plan.evictedDates.map((item) => (
               <div
                 key={item.isoDate}
-                className="px-3 py-2 flex items-center justify-between"
+                className="px-[5px] py-[3px] flex items-center justify-between"
               >
                 <span
-                  className="font-mono-tabular text-sm font-bold"
+                  className="font-mono-tabular text-xs font-bold"
                   style={{ color: 'var(--danger)' }}
                 >
                   {item.displayDate}
                 </span>
                 <span
-                  className="font-mono-tabular text-xs"
+                  className="font-mono-tabular text-[10px]"
                   style={{ color: 'var(--text-secondary)' }}
                 >
                   {item.nonEmptyCount} dolu sefer kaydı silinecek
@@ -97,7 +97,7 @@ export function DateEvictionModal({
           </div>
 
           <div
-            className="px-3 py-2 border rounded-[2px]"
+            className="px-[5px] py-[3px] border rounded-[2px]"
             style={{
               backgroundColor: 'var(--bg-elevated)',
               borderColor: 'var(--border-subtle)',
@@ -113,11 +113,11 @@ export function DateEvictionModal({
             </span>
           </div>
 
-          <div className="flex items-center justify-end gap-2 pt-1">
+          <div className="flex items-center justify-end gap-2 pt-[2px]">
             <button
               type="button"
               onClick={onCancel}
-              className="px-3 py-1.5 text-xs font-medium border rounded-[2px] cursor-pointer"
+              className="px-[5px] py-[2px] text-[11px] font-medium border rounded-[2px] cursor-pointer"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-subtle)',
@@ -129,7 +129,7 @@ export function DateEvictionModal({
             <button
               type="button"
               onClick={onConfirm}
-              className="px-3.5 py-1.5 text-xs font-medium rounded-[2px] cursor-pointer"
+              className="px-[6px] py-[2px] text-[11px] font-medium rounded-[2px] cursor-pointer"
               style={{
                 backgroundColor: 'var(--danger)',
                 color: '#ffffff',

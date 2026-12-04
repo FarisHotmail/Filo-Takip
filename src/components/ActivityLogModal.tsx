@@ -37,7 +37,7 @@ export function ActivityLogModal({ open, logs, onClose }: ActivityLogModalProps)
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"
+      className="fixed inset-0 z-50 flex items-center justify-center p-[6px] bg-black/60"
       role="dialog"
       aria-modal="true"
       aria-labelledby="activity-log-title"
@@ -50,7 +50,7 @@ export function ActivityLogModal({ open, logs, onClose }: ActivityLogModalProps)
         }}
       >
         <div
-          className="px-4 py-3 border-b flex items-center justify-between shrink-0"
+          className="px-[6px] py-[5px] border-b flex items-center justify-between shrink-0"
           style={{
             backgroundColor: 'var(--bg-elevated)',
             borderColor: 'var(--border-subtle)',
@@ -64,7 +64,7 @@ export function ActivityLogModal({ open, logs, onClose }: ActivityLogModalProps)
             />
             <h2
               id="activity-log-title"
-              className="text-sm font-semibold"
+              className="text-xs font-semibold"
               style={{ color: 'var(--text-primary)' }}
             >
               Son İşlemler
@@ -74,7 +74,7 @@ export function ActivityLogModal({ open, logs, onClose }: ActivityLogModalProps)
             type="button"
             onClick={onClose}
             aria-label="Son işlemler penceresini kapat"
-            className="p-1 rounded-[2px] hover:opacity-75 cursor-pointer"
+            className="p-[2px] rounded-[2px] hover:opacity-75 cursor-pointer"
             style={{ color: 'var(--text-muted)' }}
           >
             <X className="w-4 h-4" aria-hidden="true" />
@@ -83,20 +83,20 @@ export function ActivityLogModal({ open, logs, onClose }: ActivityLogModalProps)
 
         <div className="overflow-y-auto flex-1 divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
           {logs.length === 0 ? (
-            <div className="p-8 text-center text-xs" style={{ color: 'var(--text-muted)' }}>
+            <div className="p-[13px] text-center text-[11px]" style={{ color: 'var(--text-muted)' }}>
               Henüz kaydedilmiş bir veri değişikliği bulunmuyor.
             </div>
           ) : (
             logs.map((log) => (
               <div
                 key={log.id}
-                className="px-4 py-2.5 flex flex-col gap-1 border-b last:border-b-0"
+                className="px-[6px] py-[4px] flex flex-col gap-1 border-b last:border-b-0"
                 style={{ borderColor: 'var(--border-subtle)' }}
               >
-                <div className="flex items-center justify-between gap-2 text-xs">
+                <div className="flex items-center justify-between gap-2 text-[11px]">
                   <div className="flex items-center gap-2 min-w-0">
                     <span
-                      className="font-mono-tabular font-semibold px-1.5 py-0.5 text-[10px] rounded-[2px] border shrink-0"
+                      className="font-mono-tabular font-semibold px-[2px] py-[1px] text-[10px] rounded-[2px] border shrink-0"
                       style={{
                         backgroundColor: 'var(--bg-elevated)',
                         borderColor: 'var(--border-strong)',
@@ -114,12 +114,12 @@ export function ActivityLogModal({ open, logs, onClose }: ActivityLogModalProps)
                     <span aria-hidden="true" style={{ color: 'var(--text-muted)' }}>
                       ·
                     </span>
-                    <span className="text-[11px] shrink-0" style={{ color: 'var(--text-secondary)' }}>
+                    <span className="text-[10px] shrink-0" style={{ color: 'var(--text-secondary)' }}>
                       {ACTION_LABELS[log.action] ?? log.action}
                     </span>
                   </div>
                   <span
-                    className="font-mono-tabular text-[11px] shrink-0"
+                    className="font-mono-tabular text-[10px] shrink-0"
                     style={{ color: 'var(--text-muted)' }}
                   >
                     {formatLogTimestamp(log.createdAt)}
@@ -127,7 +127,7 @@ export function ActivityLogModal({ open, logs, onClose }: ActivityLogModalProps)
                 </div>
                 {log.detail && (
                   <p
-                    className="text-[11px] leading-snug break-words"
+                    className="text-[10px] leading-snug break-words"
                     style={{ color: 'var(--text-secondary)' }}
                   >
                     {log.detail}
@@ -139,7 +139,7 @@ export function ActivityLogModal({ open, logs, onClose }: ActivityLogModalProps)
         </div>
 
         <div
-          className="px-4 py-2.5 border-t flex items-center justify-between text-[11px] shrink-0"
+          className="px-[6px] py-[4px] border-t flex items-center justify-between text-[10px] shrink-0"
           style={{
             backgroundColor: 'var(--bg-elevated)',
             borderColor: 'var(--border-subtle)',
@@ -150,7 +150,7 @@ export function ActivityLogModal({ open, logs, onClose }: ActivityLogModalProps)
           <button
             type="button"
             onClick={onClose}
-            className="px-3 py-1 text-xs font-medium border rounded-[2px] cursor-pointer"
+            className="px-[5px] py-[2px] text-[11px] font-medium border rounded-[2px] cursor-pointer"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-strong)',

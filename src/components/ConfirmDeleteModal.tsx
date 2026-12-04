@@ -21,7 +21,7 @@ export function ConfirmDeleteModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"
+      className="fixed inset-0 z-50 flex items-center justify-center p-[6px] bg-black/60"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-delete-title"
@@ -34,7 +34,7 @@ export function ConfirmDeleteModal({
         }}
       >
         <div
-          className="px-4 py-3 border-b flex items-center justify-between"
+          className="px-[6px] py-[5px] border-b flex items-center justify-between"
           style={{
             backgroundColor: 'var(--danger-bg)',
             borderColor: 'var(--danger-border)',
@@ -43,7 +43,7 @@ export function ConfirmDeleteModal({
         >
           <div className="flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <h2 id="confirm-delete-title" className="text-sm font-semibold">
+            <h2 id="confirm-delete-title" className="text-xs font-semibold">
               {title}
             </h2>
           </div>
@@ -51,14 +51,14 @@ export function ConfirmDeleteModal({
             type="button"
             onClick={onCancel}
             aria-label="Silme onayını kapat"
-            className="p-1 rounded-[2px] hover:opacity-75 cursor-pointer"
+            className="p-[2px] rounded-[2px] hover:opacity-75 cursor-pointer"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="p-4 space-y-4">
-          <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+        <div className="p-[6px] space-y-4">
+          <p className="text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
             {description}
           </p>
 
@@ -66,7 +66,7 @@ export function ConfirmDeleteModal({
             <button
               type="button"
               onClick={onCancel}
-              className="px-3 py-1.5 text-xs font-medium border rounded-[2px] cursor-pointer"
+              className="px-[5px] py-[2px] text-[11px] font-medium border rounded-[2px] cursor-pointer"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-subtle)',
@@ -78,7 +78,7 @@ export function ConfirmDeleteModal({
             <button
               type="button"
               onClick={() => void onConfirm()}
-              className="px-3.5 py-1.5 text-xs font-medium rounded-[2px] cursor-pointer"
+              className="px-[6px] py-[2px] text-[11px] font-medium rounded-[2px] cursor-pointer"
               style={{
                 backgroundColor: 'var(--danger)',
                 color: '#ffffff',

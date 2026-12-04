@@ -53,7 +53,7 @@ export function CellEditModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"
+      className="fixed inset-0 z-50 flex items-center justify-center p-[6px] bg-black/60"
       role="dialog"
       aria-modal="true"
       aria-labelledby="cell-edit-title"
@@ -66,7 +66,7 @@ export function CellEditModal({
         }}
       >
         <div
-          className="px-4 py-3 border-b flex items-center justify-between"
+          className="px-[6px] py-[5px] border-b flex items-center justify-between"
           style={{
             backgroundColor: 'var(--bg-elevated)',
             borderColor: 'var(--border-subtle)',
@@ -75,13 +75,13 @@ export function CellEditModal({
           <div className="min-w-0">
             <h2
               id="cell-edit-title"
-              className="text-sm font-semibold truncate"
+              className="text-xs font-semibold truncate"
               style={{ color: 'var(--text-primary)' }}
             >
               <span className="font-mono-tabular">{vehicle.plaka}</span> ·{' '}
               <span className="font-mono-tabular">{formatIsoToDisplay(isoDate)}</span>
             </h2>
-            <p className="text-xs truncate" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-[10px] truncate" style={{ color: 'var(--text-muted)' }}>
               {vehicle.surucu || 'Sürücü atanmadı'}
             </p>
           </div>
@@ -89,18 +89,18 @@ export function CellEditModal({
             type="button"
             onClick={onClose}
             aria-label="Hücre düzenlemeyi kapat"
-            className="p-1 rounded-[2px] hover:opacity-75 cursor-pointer"
+            className="p-[2px] rounded-[2px] hover:opacity-75 cursor-pointer"
             style={{ color: 'var(--text-muted)' }}
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-4 space-y-3.5">
+        <form onSubmit={handleSubmit} className="p-[6px] space-y-3.5">
           <div>
             <label
               htmlFor="cell-route-input"
-              className="block text-xs font-medium mb-1.5"
+              className="block text-[11px] font-medium mb-[2px]"
               style={{ color: 'var(--text-primary)' }}
             >
               Sefer / Rota Metni
@@ -113,7 +113,7 @@ export function CellEditModal({
               onChange={(e) => setValue(e.target.value)}
               placeholder="Örn: KAYSERİ SABAH veya boş bırakın"
               maxLength={160}
-              className="w-full px-3 py-2 text-xs border rounded-[2px] outline-none"
+              className="w-full px-[5px] py-[3px] text-[11px] border rounded-[2px] outline-none"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-strong)',
@@ -123,13 +123,13 @@ export function CellEditModal({
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+            <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
               Vardiya Ekle:
             </span>
             <button
               type="button"
               onClick={() => appendShift('SABAH')}
-              className="px-2 py-1 text-[11px] font-medium border rounded-[2px] cursor-pointer"
+              className="px-[3px] py-[2px] text-[10px] font-medium border rounded-[2px] cursor-pointer"
               style={{
                 backgroundColor: 'var(--shift-sabah-bg)',
                 borderColor: 'var(--shift-sabah-border)',
@@ -141,7 +141,7 @@ export function CellEditModal({
             <button
               type="button"
               onClick={() => appendShift('AKŞAM')}
-              className="px-2 py-1 text-[11px] font-medium border rounded-[2px] cursor-pointer"
+              className="px-[3px] py-[2px] text-[10px] font-medium border rounded-[2px] cursor-pointer"
               style={{
                 backgroundColor: 'var(--shift-aksam-bg)',
                 borderColor: 'var(--shift-aksam-border)',
@@ -153,7 +153,7 @@ export function CellEditModal({
             <button
               type="button"
               onClick={() => appendShift('GECE')}
-              className="px-2 py-1 text-[11px] font-medium border rounded-[2px] cursor-pointer"
+              className="px-[3px] py-[2px] text-[10px] font-medium border rounded-[2px] cursor-pointer"
               style={{
                 backgroundColor: 'var(--shift-gece-bg)',
                 borderColor: 'var(--shift-gece-border)',
@@ -165,7 +165,7 @@ export function CellEditModal({
             <button
               type="button"
               onClick={() => setValue('')}
-              className="px-2 py-1 text-[11px] font-medium border rounded-[2px] cursor-pointer ml-auto"
+              className="px-[3px] py-[2px] text-[10px] font-medium border rounded-[2px] cursor-pointer ml-auto"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-subtle)',
@@ -176,11 +176,11 @@ export function CellEditModal({
             </button>
           </div>
 
-          <div className="flex items-center justify-end gap-2 pt-1">
+          <div className="flex items-center justify-end gap-2 pt-[2px]">
             <button
               type="button"
               onClick={onClose}
-              className="px-3 py-1.5 text-xs font-medium border rounded-[2px] cursor-pointer"
+              className="px-[5px] py-[2px] text-[11px] font-medium border rounded-[2px] cursor-pointer"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-subtle)',
@@ -192,7 +192,7 @@ export function CellEditModal({
             <button
               type="submit"
               disabled={saving}
-              className="px-3.5 py-1.5 text-xs font-medium rounded-[2px] cursor-pointer disabled:opacity-50"
+              className="px-[6px] py-[2px] text-[11px] font-medium rounded-[2px] cursor-pointer disabled:opacity-50"
               style={{
                 backgroundColor: 'var(--accent)',
                 color: 'var(--accent-fg)',

@@ -55,7 +55,7 @@ export function AvailabilityEditModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"
+      className="fixed inset-0 z-50 flex items-center justify-center p-[6px] bg-black/60"
       role="dialog"
       aria-modal="true"
       aria-labelledby="availability-modal-title"
@@ -68,7 +68,7 @@ export function AvailabilityEditModal({
         }}
       >
         <div
-          className="px-4 py-3 border-b flex items-center justify-between"
+          className="px-[6px] py-[5px] border-b flex items-center justify-between"
           style={{
             backgroundColor: 'var(--bg-elevated)',
             borderColor: 'var(--border-subtle)',
@@ -77,12 +77,12 @@ export function AvailabilityEditModal({
           <div className="min-w-0">
             <h2
               id="availability-modal-title"
-              className="text-sm font-semibold truncate"
+              className="text-xs font-semibold truncate"
               style={{ color: 'var(--text-primary)' }}
             >
               <span className="font-mono-tabular">{vehicle.plaka}</span> · MÜSAİTLİK
             </h2>
-            <p className="text-xs truncate" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-[10px] truncate" style={{ color: 'var(--text-muted)' }}>
               {vehicle.surucu || 'Sürücü atanmadı'}
             </p>
           </div>
@@ -90,18 +90,18 @@ export function AvailabilityEditModal({
             type="button"
             onClick={onClose}
             aria-label="Müsaitlik penceresini kapat"
-            className="p-1 rounded-[2px] hover:opacity-75 cursor-pointer"
+            className="p-[2px] rounded-[2px] hover:opacity-75 cursor-pointer"
             style={{ color: 'var(--text-muted)' }}
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-4 space-y-3.5">
+        <form onSubmit={handleSubmit} className="p-[6px] space-y-3.5">
           <div>
             <label
               htmlFor="availability-preset-select"
-              className="block text-xs font-medium mb-1.5"
+              className="block text-[11px] font-medium mb-[2px]"
               style={{ color: 'var(--text-primary)' }}
             >
               Hazır Müsaitlik Seçimi
@@ -117,7 +117,7 @@ export function AvailabilityEditModal({
                   inputRef.current?.focus();
                 }
               }}
-              className="w-full px-2.5 py-2 text-xs border rounded-[2px] outline-none"
+              className="w-full px-[4px] py-[3px] text-[11px] border rounded-[2px] outline-none"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-strong)',
@@ -139,7 +139,7 @@ export function AvailabilityEditModal({
           <div>
             <label
               htmlFor="availability-manual-input"
-              className="block text-xs font-medium mb-1.5"
+              className="block text-[11px] font-medium mb-[2px]"
               style={{ color: 'var(--text-primary)' }}
             >
               Veya Elle Yazın
@@ -152,7 +152,7 @@ export function AvailabilityEditModal({
               onChange={(e) => setValue(e.target.value)}
               placeholder="Örn: AKŞAM, GECE, SABAH veya özel durum"
               maxLength={80}
-              className="w-full px-3 py-2 text-xs border rounded-[2px] outline-none"
+              className="w-full px-[5px] py-[3px] text-[11px] border rounded-[2px] outline-none"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-strong)',
@@ -161,11 +161,11 @@ export function AvailabilityEditModal({
             />
           </div>
 
-          <div className="flex items-center justify-between pt-1">
+          <div className="flex items-center justify-between pt-[2px]">
             <button
               type="button"
               onClick={() => setValue('')}
-              className="px-2.5 py-1.5 text-xs font-medium border rounded-[2px] cursor-pointer"
+              className="px-[4px] py-[2px] text-[11px] font-medium border rounded-[2px] cursor-pointer"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-subtle)',
@@ -179,7 +179,7 @@ export function AvailabilityEditModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-3 py-1.5 text-xs font-medium border rounded-[2px] cursor-pointer"
+                className="px-[5px] py-[2px] text-[11px] font-medium border rounded-[2px] cursor-pointer"
                 style={{
                   backgroundColor: 'var(--bg-elevated)',
                   borderColor: 'var(--border-subtle)',
@@ -191,7 +191,7 @@ export function AvailabilityEditModal({
               <button
                 type="submit"
                 disabled={saving}
-                className="px-3.5 py-1.5 text-xs font-medium rounded-[2px] cursor-pointer disabled:opacity-50"
+                className="px-[6px] py-[2px] text-[11px] font-medium rounded-[2px] cursor-pointer disabled:opacity-50"
                 style={{
                   backgroundColor: 'var(--accent)',
                   color: 'var(--accent-fg)',

@@ -125,7 +125,7 @@ export function ImportModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65"
+      className="fixed inset-0 z-50 flex items-center justify-center p-[6px] bg-black/65"
       role="dialog"
       aria-modal="true"
       aria-labelledby="import-modal-title"
@@ -139,7 +139,7 @@ export function ImportModal({
       >
         {/* Header */}
         <div
-          className="px-4 py-3 border-b flex items-center justify-between shrink-0"
+          className="px-[6px] py-[5px] border-b flex items-center justify-between shrink-0"
           style={{
             backgroundColor: 'var(--bg-elevated)',
             borderColor: 'var(--border-subtle)',
@@ -147,7 +147,7 @@ export function ImportModal({
         >
           <h2
             id="import-modal-title"
-            className="text-sm font-semibold"
+            className="text-xs font-semibold"
             style={{ color: 'var(--text-primary)' }}
           >
             {preview ? 'İçe Aktarma Önizleme Ekranı' : 'Toplu Veri İçe Aktar / Yapıştır'}
@@ -156,7 +156,7 @@ export function ImportModal({
             type="button"
             onClick={resetAndClose}
             aria-label="İçe aktarma penceresini kapat"
-            className="p-1 rounded-[2px] hover:opacity-75 cursor-pointer"
+            className="p-[2px] rounded-[2px] hover:opacity-75 cursor-pointer"
             style={{ color: 'var(--text-muted)' }}
           >
             <X className="w-4 h-4" aria-hidden="true" />
@@ -165,10 +165,10 @@ export function ImportModal({
 
         {/* Body */}
         {!preview ? (
-          <div className="p-4 space-y-4 overflow-y-auto">
+          <div className="p-[6px] space-y-4 overflow-y-auto">
             {/* Input Method Selector */}
             <div
-              className="inline-flex p-0.5 border rounded-[2px]"
+              className="inline-flex p-[1px] border rounded-[2px]"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-subtle)',
@@ -183,7 +183,7 @@ export function ImportModal({
                   setInputMode('paste');
                   setParseError('');
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-[2px] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-[5px] py-[2px] text-[11px] font-medium rounded-[2px] cursor-pointer"
                 style={{
                   backgroundColor: inputMode === 'paste' ? 'var(--accent)' : 'transparent',
                   color: inputMode === 'paste' ? 'var(--accent-fg)' : 'var(--text-secondary)',
@@ -200,7 +200,7 @@ export function ImportModal({
                   setInputMode('file');
                   setParseError('');
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-[2px] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-[5px] py-[2px] text-[11px] font-medium rounded-[2px] cursor-pointer"
                 style={{
                   backgroundColor: inputMode === 'file' ? 'var(--accent)' : 'transparent',
                   color: inputMode === 'file' ? 'var(--accent-fg)' : 'var(--text-secondary)',
@@ -215,7 +215,7 @@ export function ImportModal({
               <div className="space-y-2">
                 <label
                   htmlFor="paste-import-textarea"
-                  className="block text-xs font-medium"
+                  className="block text-[11px] font-medium"
                   style={{ color: 'var(--text-primary)' }}
                 >
                   Excel, CSV veya TXT içeriğini buraya yapıştırın (İlk satır başlık: PLAKA, SÜRÜCÜ, tarihler)
@@ -228,7 +228,7 @@ export function ImportModal({
                   placeholder={
                     'PLAKA\tSÜRÜCÜ\t01.12.2026\t02.12.2026\n35BAB828\tYUSUF KÖROĞLU\tVAN GECE\t\n35AYE303\tÖKKEŞ DÖNMEZ\tNEVŞEHİR SABAH\tKAYSERİ SABAH'
                   }
-                  className="w-full p-3 text-xs font-mono-tabular border rounded-[2px] outline-none resize-y"
+                  className="w-full p-[5px] text-[11px] font-mono-tabular border rounded-[2px] outline-none resize-y"
                   style={{
                     backgroundColor: 'var(--bg-elevated)',
                     borderColor: 'var(--border-strong)',
@@ -239,7 +239,7 @@ export function ImportModal({
                   <button
                     type="button"
                     onClick={handleAnalyzePaste}
-                    className="px-4 py-2 text-xs font-medium rounded-[2px] cursor-pointer"
+                    className="px-[6px] py-[3px] text-[11px] font-medium rounded-[2px] cursor-pointer"
                     style={{
                       backgroundColor: 'var(--accent)',
                       color: 'var(--accent-fg)',
@@ -251,7 +251,7 @@ export function ImportModal({
               </div>
             ) : (
               <div
-                className="border border-dashed rounded-[4px] p-8 text-center space-y-3"
+                className="border border-dashed rounded-[4px] p-[13px] text-center space-y-3"
                 style={{
                   backgroundColor: 'var(--bg-elevated)',
                   borderColor: 'var(--border-strong)',
@@ -269,10 +269,10 @@ export function ImportModal({
                   aria-hidden="true"
                 />
                 <div className="space-y-1">
-                  <p className="text-xs font-medium" style={{ color: 'var(--text-primary)' }}>
+                  <p className="text-[11px] font-medium" style={{ color: 'var(--text-primary)' }}>
                     Dosyayı buraya sürükleyin veya bilgisayarınızdan seçin
                   </p>
-                  <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                  <p className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
                     Desteklenen formatlar: .xlsx, .xls, .csv, .txt (UTF-8 / Windows-1254 Türkçe ve , / ; / Tab otomatik algılanır)
                   </p>
                 </div>
@@ -288,7 +288,7 @@ export function ImportModal({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="px-4 py-2 text-xs font-medium rounded-[2px] cursor-pointer"
+                    className="px-[6px] py-[3px] text-[11px] font-medium rounded-[2px] cursor-pointer"
                     style={{
                       backgroundColor: 'var(--accent)',
                       color: 'var(--accent-fg)',
@@ -303,7 +303,7 @@ export function ImportModal({
             {parseError && (
               <p
                 role="alert"
-                className="text-xs font-medium px-3 py-2 border rounded-[2px]"
+                className="text-[11px] font-medium px-[5px] py-[3px] border rounded-[2px]"
                 style={{
                   backgroundColor: 'var(--danger-bg)',
                   borderColor: 'var(--danger-border)',
@@ -316,54 +316,54 @@ export function ImportModal({
           </div>
         ) : (
           /* PREVIEW SCREEN BEFORE DATABASE WRITE */
-          <div className="p-4 space-y-4 overflow-y-auto">
+          <div className="p-[6px] space-y-4 overflow-y-auto">
             {/* Summary Metrics Strip */}
             <div
-              className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 border rounded-[4px]"
+              className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-[5px] border rounded-[4px]"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-subtle)',
               }}
             >
               <div>
-                <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
                   Kaynak · Kodlama
                 </div>
-                <div className="text-xs font-medium truncate" style={{ color: 'var(--text-primary)' }}>
+                <div className="text-[11px] font-medium truncate" style={{ color: 'var(--text-primary)' }}>
                   {preview.sourceLabel} · {encodingLabel(preview.encoding)}
                 </div>
-                <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
                   {delimiterLabel(preview.delimiter)}
                 </div>
               </div>
               <div>
-                <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
                   Eklenecek Kayıt
                 </div>
                 <div
-                  className="text-base font-mono-tabular font-bold"
+                  className="text-sm font-mono-tabular font-bold"
                   style={{ color: 'var(--success-text)' }}
                 >
                   +{preview.toAddCount}
                 </div>
               </div>
               <div>
-                <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
                   Güncellenecek Kayıt
                 </div>
                 <div
-                  className="text-base font-mono-tabular font-bold"
+                  className="text-sm font-mono-tabular font-bold"
                   style={{ color: 'var(--accent)' }}
                 >
                   {preview.toUpdateCount}
                 </div>
               </div>
               <div>
-                <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
                   Değişmeyen / Atlanan
                 </div>
                 <div
-                  className="text-base font-mono-tabular font-semibold"
+                  className="text-sm font-mono-tabular font-semibold"
                   style={{ color: 'var(--text-secondary)' }}
                 >
                   {preview.unchangedCount} / {preview.skippedCount}
@@ -374,14 +374,14 @@ export function ImportModal({
             {/* Issues / Template Mismatches */}
             {preview.issues.length > 0 && (
               <div
-                className="border rounded-[4px] p-3 space-y-1.5 max-h-36 overflow-y-auto"
+                className="border rounded-[4px] p-[5px] space-y-1.5 max-h-36 overflow-y-auto"
                 style={{
                   backgroundColor: preview.canCommit ? 'var(--warning-bg)' : 'var(--danger-bg)',
                   borderColor: preview.canCommit ? 'var(--warning-border)' : 'var(--danger-border)',
                   color: preview.canCommit ? 'var(--warning-text)' : 'var(--danger-text)',
                 }}
               >
-                <div className="flex items-center gap-1.5 text-xs font-semibold">
+                <div className="flex items-center gap-1.5 text-[11px] font-semibold">
                   {preview.canCommit ? (
                     <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
                   ) : (
@@ -389,7 +389,7 @@ export function ImportModal({
                   )}
                   <span>Şablon ve Veri Kontrolleri ({preview.issues.length})</span>
                 </div>
-                <ul className="list-disc pl-5 space-y-0.5 text-[11px]">
+                <ul className="list-disc list-inside pl-[8px] space-y-0.5 text-[10px]">
                   {preview.issues.map((issue, i) => (
                     <li key={i}>{issue.message}</li>
                   ))}
@@ -403,7 +403,7 @@ export function ImportModal({
                 className="border rounded-[4px] overflow-auto max-h-64 grid-scroll"
                 style={{ borderColor: 'var(--border-strong)' }}
               >
-                <table className="w-full border-collapse text-left text-xs">
+                <table className="w-full border-collapse text-left text-[11px]">
                   <thead>
                     <tr
                       style={{
@@ -411,21 +411,21 @@ export function ImportModal({
                         color: 'var(--bg-header-text)',
                       }}
                     >
-                      <th className="px-2.5 py-1.5 border-r border-b whitespace-nowrap">DURUM</th>
-                      <th className="px-2.5 py-1.5 border-r border-b font-mono-tabular whitespace-nowrap">
+                      <th className="px-[4px] py-[2px] border-r border-b whitespace-nowrap">DURUM</th>
+                      <th className="px-[4px] py-[2px] border-r border-b font-mono-tabular whitespace-nowrap">
                         PLAKA
                       </th>
-                      <th className="px-2.5 py-1.5 border-r border-b whitespace-nowrap">SÜRÜCÜ</th>
+                      <th className="px-[4px] py-[2px] border-r border-b whitespace-nowrap">SÜRÜCÜ</th>
                       {preview.detectedDates.map((d) => (
                         <th
                           key={d}
-                          className="px-2.5 py-1.5 border-r border-b font-mono-tabular whitespace-nowrap"
+                          className="px-[4px] py-[2px] border-r border-b font-mono-tabular whitespace-nowrap"
                         >
                           {formatIsoToDisplay(d)}
                         </th>
                       ))}
-                      <th className="px-2.5 py-1.5 border-r border-b whitespace-nowrap">MÜSAİTLİK</th>
-                      <th className="px-2.5 py-1.5 border-b whitespace-nowrap">NOT</th>
+                      <th className="px-[4px] py-[2px] border-r border-b whitespace-nowrap">MÜSAİTLİK</th>
+                      <th className="px-[4px] py-[2px] border-b whitespace-nowrap">NOT</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -435,9 +435,9 @@ export function ImportModal({
                         className="border-b"
                         style={{ borderColor: 'var(--border-subtle)' }}
                       >
-                        <td className="px-2.5 py-1.5 border-r whitespace-nowrap">
+                        <td className="px-[4px] py-[2px] border-r whitespace-nowrap">
                           <span
-                            className="inline-block px-1.5 py-0.5 text-[10px] font-medium rounded-[2px]"
+                            className="inline-block px-[2px] py-[1px] text-[10px] font-medium rounded-[2px]"
                             style={
                               row.action === 'add'
                                 ? {
@@ -462,24 +462,24 @@ export function ImportModal({
                               : 'AYNI'}
                           </span>
                         </td>
-                        <td className="px-2.5 py-1.5 border-r font-mono-tabular font-semibold whitespace-nowrap">
+                        <td className="px-[4px] py-[2px] border-r font-mono-tabular font-semibold whitespace-nowrap">
                           {row.plaka}
                         </td>
-                        <td className="px-2.5 py-1.5 border-r whitespace-nowrap">
+                        <td className="px-[4px] py-[2px] border-r whitespace-nowrap">
                           {row.surucu || '—'}
                         </td>
                         {preview.detectedDates.map((d) => (
                           <td
                             key={`${row.plaka}-${d}`}
-                            className="px-2.5 py-1.5 border-r whitespace-nowrap max-w-[200px] truncate"
+                            className="px-[4px] py-[2px] border-r whitespace-nowrap max-w-[200px] truncate"
                           >
                             {row.entries[d] || '—'}
                           </td>
                         ))}
-                        <td className="px-2.5 py-1.5 border-r whitespace-nowrap max-w-[140px] truncate">
+                        <td className="px-[4px] py-[2px] border-r whitespace-nowrap max-w-[140px] truncate">
                           {row.musaitlik || '—'}
                         </td>
-                        <td className="px-2.5 py-1.5 whitespace-nowrap max-w-[180px] truncate">
+                        <td className="px-[4px] py-[2px] whitespace-nowrap max-w-[180px] truncate">
                           {row.not || '—'}
                         </td>
                       </tr>
@@ -488,7 +488,7 @@ export function ImportModal({
                 </table>
                 {preview.rows.length > 50 && (
                   <div
-                    className="px-3 py-1.5 text-[11px]"
+                    className="px-[5px] py-[2px] text-[10px]"
                     style={{
                       backgroundColor: 'var(--bg-elevated)',
                       color: 'var(--text-muted)',
@@ -503,7 +503,7 @@ export function ImportModal({
             {parseError && (
               <p
                 role="alert"
-                className="text-xs font-medium px-3 py-2 border rounded-[2px]"
+                className="text-[11px] font-medium px-[5px] py-[3px] border rounded-[2px]"
                 style={{
                   backgroundColor: 'var(--danger-bg)',
                   borderColor: 'var(--danger-border)',
@@ -515,14 +515,14 @@ export function ImportModal({
             )}
 
             {/* Footer Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-[2px]">
               <button
                 type="button"
                 onClick={() => {
                   setPreview(null);
                   setParseError('');
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border rounded-[2px] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-[5px] py-[2px] text-[11px] font-medium border rounded-[2px] cursor-pointer"
                 style={{
                   backgroundColor: 'var(--bg-elevated)',
                   borderColor: 'var(--border-subtle)',
@@ -537,7 +537,7 @@ export function ImportModal({
                 <button
                   type="button"
                   onClick={resetAndClose}
-                  className="px-3 py-1.5 text-xs font-medium border rounded-[2px] cursor-pointer"
+                  className="px-[5px] py-[2px] text-[11px] font-medium border rounded-[2px] cursor-pointer"
                   style={{
                     backgroundColor: 'var(--bg-elevated)',
                     borderColor: 'var(--border-subtle)',
@@ -550,7 +550,7 @@ export function ImportModal({
                   type="button"
                   disabled={!preview.canCommit || committing}
                   onClick={() => void handleCommit()}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-medium rounded-[2px] cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-[6px] py-[2px] text-[11px] font-medium rounded-[2px] cursor-pointer disabled:opacity-50"
                   style={{
                     backgroundColor: 'var(--accent)',
                     color: 'var(--accent-fg)',

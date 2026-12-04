@@ -508,11 +508,11 @@ export default function App() {
         onToggleLock={handleToggleLock}
       />
 
-      <main className="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-5 py-3.5 space-y-3">
+      <main className="flex-1 max-w-[1600px] w-full mx-auto px-[5px] sm:px-[8px] py-[6px] space-y-3">
         {bannerError && (
           <div
             role="alert"
-            className="px-3.5 py-2.5 text-xs border rounded-[4px] flex items-center justify-between gap-3"
+            className="px-[6px] py-[4px] text-[11px] border rounded-[4px] flex items-center justify-between gap-3"
             style={{
               backgroundColor: 'var(--danger-bg)',
               borderColor: 'var(--danger-border)',
@@ -559,7 +559,7 @@ export default function App() {
 
         {loading ? (
           <div
-            className="border rounded-[4px] p-4 space-y-2.5"
+            className="border rounded-[4px] p-[6px] space-y-2.5"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-subtle)',
@@ -575,20 +575,20 @@ export default function App() {
           </div>
         ) : vehicles.length === 0 ? (
           <div
-            className="border rounded-[4px] p-10 text-center space-y-3"
+            className="border rounded-[4px] p-[16px] text-center space-y-3"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-subtle)',
             }}
           >
-            <h2 className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
+            <h2 className="text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>
               Henüz Kayıtlı Araç Bulunmuyor
             </h2>
-            <p className="text-xs max-w-md mx-auto" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-[10px] max-w-md mx-auto" style={{ color: 'var(--text-muted)' }}>
               Tabloya tekil araç ekleyebilir veya Excel/CSV/TXT dosyasından toplu içe aktarım
               yapabilirsiniz.
             </p>
-            <div className="flex items-center justify-center gap-2 pt-1">
+            <div className="flex items-center justify-center gap-2 pt-[2px]">
               <button
                 type="button"
                 onClick={() =>
@@ -596,7 +596,7 @@ export default function App() {
                     setRowModal({ open: true, mode: 'create', vehicle: null })
                   )
                 }
-                className="px-3.5 py-1.5 text-xs font-medium rounded-[2px] cursor-pointer"
+                className="px-[6px] py-[2px] text-[11px] font-medium rounded-[2px] cursor-pointer"
                 style={{
                   backgroundColor: 'var(--accent)',
                   color: 'var(--accent-fg)',
@@ -607,7 +607,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => requireUnlock(() => setImportModalOpen(true))}
-                className="px-3.5 py-1.5 text-xs font-medium border rounded-[2px] cursor-pointer"
+                className="px-[6px] py-[2px] text-[11px] font-medium border rounded-[2px] cursor-pointer"
                 style={{
                   backgroundColor: 'var(--bg-elevated)',
                   borderColor: 'var(--border-strong)',
@@ -702,8 +702,8 @@ export default function App() {
       </main>
 
       {/* Non-sticky Footer */}
-      <footer className="w-full mt-auto py-3 pl-[20px] text-left">
-        <span className="text-[10pt] italic text-[#808080]">Faris</span>
+      <footer className="w-full mt-auto py-[5px] pl-[8px] text-left">
+        <span className="text-[10px] italic text-[#808080]">Faris</span>
       </footer>
 
       {/* Modals */}

@@ -37,7 +37,7 @@ export function PinModal({ open, onSuccess, onCancel }: PinModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"
+      className="fixed inset-0 z-50 flex items-center justify-center p-[6px] bg-black/60"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pin-modal-title"
@@ -50,7 +50,7 @@ export function PinModal({ open, onSuccess, onCancel }: PinModalProps) {
         }}
       >
         <div
-          className="px-4 py-3 border-b flex items-center justify-between"
+          className="px-[6px] py-[5px] border-b flex items-center justify-between"
           style={{
             backgroundColor: 'var(--bg-elevated)',
             borderColor: 'var(--border-subtle)',
@@ -64,7 +64,7 @@ export function PinModal({ open, onSuccess, onCancel }: PinModalProps) {
             />
             <h2
               id="pin-modal-title"
-              className="text-sm font-semibold"
+              className="text-xs font-semibold"
               style={{ color: 'var(--text-primary)' }}
             >
               Düzenleme Kilidi Doğrulaması
@@ -74,15 +74,15 @@ export function PinModal({ open, onSuccess, onCancel }: PinModalProps) {
             type="button"
             onClick={onCancel}
             aria-label="Kilit penceresini kapat"
-            className="p-1 rounded-[2px] hover:opacity-75 cursor-pointer"
+            className="p-[2px] rounded-[2px] hover:opacity-75 cursor-pointer"
             style={{ color: 'var(--text-muted)' }}
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-4 space-y-3.5">
-          <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+        <form onSubmit={handleSubmit} className="p-[6px] space-y-3.5">
+          <p className="text-[10px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
             Kazara veri değişikliğini önlemek için tablo salt-okunur moddadır. Ekleme,
             silme, güncelleme veya içe aktarma için yetkili parolayı girin.
           </p>
@@ -90,7 +90,7 @@ export function PinModal({ open, onSuccess, onCancel }: PinModalProps) {
           <div>
             <label
               htmlFor="edit-pin-input"
-              className="block text-xs font-medium mb-1.5"
+              className="block text-[11px] font-medium mb-[2px]"
               style={{ color: 'var(--text-primary)' }}
             >
               Düzenleme Parolası
@@ -106,7 +106,7 @@ export function PinModal({ open, onSuccess, onCancel }: PinModalProps) {
               }}
               placeholder="Parolayı girin"
               autoComplete="off"
-              className="w-full px-3 py-2 text-sm font-mono-tabular border rounded-[2px] outline-none"
+              className="w-full px-[5px] py-[3px] text-[11px] font-mono-tabular border rounded-[2px] outline-none"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: error ? 'var(--danger)' : 'var(--border-strong)',
@@ -116,7 +116,7 @@ export function PinModal({ open, onSuccess, onCancel }: PinModalProps) {
             {error && (
               <p
                 role="alert"
-                className="mt-1.5 text-xs font-medium"
+                className="mt-[2px] text-[10px] font-medium"
                 style={{ color: 'var(--danger)' }}
               >
                 {error}
@@ -124,11 +124,11 @@ export function PinModal({ open, onSuccess, onCancel }: PinModalProps) {
             )}
           </div>
 
-          <div className="flex items-center justify-end gap-2 pt-1">
+          <div className="flex items-center justify-end gap-2 pt-[2px]">
             <button
               type="button"
               onClick={onCancel}
-              className="px-3 py-1.5 text-xs font-medium border rounded-[2px] cursor-pointer"
+              className="px-[5px] py-[2px] text-[11px] font-medium border rounded-[2px] cursor-pointer"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-subtle)',
@@ -139,7 +139,7 @@ export function PinModal({ open, onSuccess, onCancel }: PinModalProps) {
             </button>
             <button
               type="submit"
-              className="px-3.5 py-1.5 text-xs font-medium rounded-[2px] cursor-pointer"
+              className="px-[6px] py-[2px] text-[11px] font-medium rounded-[2px] cursor-pointer"
               style={{
                 backgroundColor: 'var(--accent)',
                 color: 'var(--accent-fg)',

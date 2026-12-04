@@ -30,29 +30,29 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         <div
-          className="min-h-screen flex items-center justify-center p-6"
+          className="min-h-screen flex items-center justify-center p-[10px]"
           style={{
             backgroundColor: 'var(--bg-canvas)',
             color: 'var(--text-primary)',
           }}
         >
           <div
-            className="max-w-md w-full border rounded-[4px] p-5 space-y-3"
+            className="max-w-md w-full border rounded-[4px] p-[8px] space-y-3"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--danger-border)',
             }}
           >
-            <h1 className="text-base font-semibold" style={{ color: 'var(--danger)' }}>
+            <h1 className="text-xs font-semibold" style={{ color: 'var(--danger)' }}>
               Bağlantı veya İşlem Hatası
             </h1>
-            <p className="text-xs leading-relaxed break-words" style={{ color: 'var(--text-secondary)' }}>
+            <p className="text-[11px] leading-relaxed break-words" style={{ color: 'var(--text-secondary)' }}>
               {this.state.errorMessage}
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-3.5 py-1.5 text-xs font-medium rounded-[2px] cursor-pointer"
+              className="px-[6px] py-[2px] text-[11px] font-medium rounded-[2px] cursor-pointer"
               style={{
                 backgroundColor: 'var(--accent)',
                 color: 'var(--accent-fg)',

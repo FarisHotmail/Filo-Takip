@@ -44,7 +44,7 @@ export function NoteEditModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"
+      className="fixed inset-0 z-50 flex items-center justify-center p-[6px] bg-black/60"
       role="dialog"
       aria-modal="true"
       aria-labelledby="note-modal-title"
@@ -57,7 +57,7 @@ export function NoteEditModal({
         }}
       >
         <div
-          className="px-4 py-3 border-b flex items-center justify-between"
+          className="px-[6px] py-[5px] border-b flex items-center justify-between"
           style={{
             backgroundColor: 'var(--bg-elevated)',
             borderColor: 'var(--border-subtle)',
@@ -66,12 +66,12 @@ export function NoteEditModal({
           <div className="min-w-0">
             <h2
               id="note-modal-title"
-              className="text-sm font-semibold truncate"
+              className="text-xs font-semibold truncate"
               style={{ color: 'var(--text-primary)' }}
             >
               <span className="font-mono-tabular">{vehicle.plaka}</span> · NOT
             </h2>
-            <p className="text-xs truncate" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-[10px] truncate" style={{ color: 'var(--text-muted)' }}>
               {vehicle.surucu || 'Sürücü atanmadı'}
             </p>
           </div>
@@ -79,25 +79,25 @@ export function NoteEditModal({
             type="button"
             onClick={onClose}
             aria-label="Not penceresini kapat"
-            className="p-1 rounded-[2px] hover:opacity-75 cursor-pointer"
+            className="p-[2px] rounded-[2px] hover:opacity-75 cursor-pointer"
             style={{ color: 'var(--text-muted)' }}
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-4 space-y-3.5">
+        <form onSubmit={handleSubmit} className="p-[6px] space-y-3.5">
           <div>
-            <div className="flex items-center justify-between mb-1.5">
+            <div className="flex items-center justify-between mb-[2px]">
               <label
                 htmlFor="vehicle-note-textarea"
-                className="block text-xs font-medium"
+                className="block text-[11px] font-medium"
                 style={{ color: 'var(--text-primary)' }}
               >
                 Araç / Sürücü Notu
               </label>
               <span
-                className="font-mono-tabular text-[11px]"
+                className="font-mono-tabular text-[10px]"
                 style={{
                   color: value.length >= MAX_NOTE_LENGTH ? 'var(--warning)' : 'var(--text-muted)',
                 }}
@@ -113,7 +113,7 @@ export function NoteEditModal({
               maxLength={MAX_NOTE_LENGTH}
               rows={5}
               placeholder="Araç veya sürücü hakkında not girin (en fazla 500 karakter)"
-              className="w-full px-3 py-2 text-xs border rounded-[2px] outline-none resize-y"
+              className="w-full px-[5px] py-[3px] text-[11px] border rounded-[2px] outline-none resize-y"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-strong)',
@@ -122,11 +122,11 @@ export function NoteEditModal({
             />
           </div>
 
-          <div className="flex items-center justify-between pt-1">
+          <div className="flex items-center justify-between pt-[2px]">
             <button
               type="button"
               onClick={() => setValue('')}
-              className="px-2.5 py-1.5 text-xs font-medium border rounded-[2px] cursor-pointer"
+              className="px-[4px] py-[2px] text-[11px] font-medium border rounded-[2px] cursor-pointer"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-subtle)',
@@ -140,7 +140,7 @@ export function NoteEditModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-3 py-1.5 text-xs font-medium border rounded-[2px] cursor-pointer"
+                className="px-[5px] py-[2px] text-[11px] font-medium border rounded-[2px] cursor-pointer"
                 style={{
                   backgroundColor: 'var(--bg-elevated)',
                   borderColor: 'var(--border-subtle)',
@@ -152,7 +152,7 @@ export function NoteEditModal({
               <button
                 type="submit"
                 disabled={saving}
-                className="px-3.5 py-1.5 text-xs font-medium rounded-[2px] cursor-pointer disabled:opacity-50"
+                className="px-[6px] py-[2px] text-[11px] font-medium rounded-[2px] cursor-pointer disabled:opacity-50"
                 style={{
                   backgroundColor: 'var(--accent)',
                   color: 'var(--accent-fg)',

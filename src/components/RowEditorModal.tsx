@@ -111,7 +111,7 @@ export function RowEditorModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"
+      className="fixed inset-0 z-50 flex items-center justify-center p-[6px] bg-black/60"
       role="dialog"
       aria-modal="true"
       aria-labelledby="row-editor-title"
@@ -124,7 +124,7 @@ export function RowEditorModal({
         }}
       >
         <div
-          className="px-4 py-3 border-b flex items-center justify-between shrink-0"
+          className="px-[6px] py-[5px] border-b flex items-center justify-between shrink-0"
           style={{
             backgroundColor: 'var(--bg-elevated)',
             borderColor: 'var(--border-subtle)',
@@ -132,7 +132,7 @@ export function RowEditorModal({
         >
           <h2
             id="row-editor-title"
-            className="text-sm font-semibold"
+            className="text-xs font-semibold"
             style={{ color: 'var(--text-primary)' }}
           >
             {mode === 'create' ? 'Yeni Araç / Satır Ekle' : `${initialVehicle?.plaka} Satırını Düzenle`}
@@ -141,19 +141,19 @@ export function RowEditorModal({
             type="button"
             onClick={onClose}
             aria-label="Satır düzenleme penceresini kapat"
-            className="p-1 rounded-[2px] hover:opacity-75 cursor-pointer"
+            className="p-[2px] rounded-[2px] hover:opacity-75 cursor-pointer"
             style={{ color: 'var(--text-muted)' }}
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-4 space-y-3.5 overflow-y-auto">
+        <form onSubmit={handleSubmit} className="p-[6px] space-y-3.5 overflow-y-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label
                 htmlFor="row-plaka"
-                className="block text-xs font-medium mb-1"
+                className="block text-[11px] font-medium mb-[2px]"
                 style={{ color: 'var(--text-primary)' }}
               >
                 PLAKA *
@@ -165,7 +165,7 @@ export function RowEditorModal({
                 onChange={(e) => setPlaka(e.target.value.toUpperCase())}
                 placeholder="35BAB828"
                 maxLength={16}
-                className="w-full px-2.5 py-1.5 text-xs font-mono-tabular uppercase border rounded-[2px] outline-none"
+                className="w-full px-[4px] py-[2px] text-[11px] font-mono-tabular uppercase border rounded-[2px] outline-none"
                 style={{
                   backgroundColor: 'var(--bg-elevated)',
                   borderColor: 'var(--border-strong)',
@@ -177,7 +177,7 @@ export function RowEditorModal({
             <div>
               <label
                 htmlFor="row-durum"
-                className="block text-xs font-medium mb-1"
+                className="block text-[11px] font-medium mb-[2px]"
                 style={{ color: 'var(--text-primary)' }}
               >
                 Satır Vurgusu
@@ -186,7 +186,7 @@ export function RowEditorModal({
                 id="row-durum"
                 value={durum}
                 onChange={(e) => setDurum(e.target.value as RowStatus)}
-                className="w-full px-2.5 py-1.5 text-xs border rounded-[2px] outline-none"
+                className="w-full px-[4px] py-[2px] text-[11px] border rounded-[2px] outline-none"
                 style={{
                   backgroundColor: 'var(--bg-elevated)',
                   borderColor: 'var(--border-strong)',
@@ -212,7 +212,7 @@ export function RowEditorModal({
           <div>
             <label
               htmlFor="row-surucu"
-              className="block text-xs font-medium mb-1"
+              className="block text-[11px] font-medium mb-[2px]"
               style={{ color: 'var(--text-primary)' }}
             >
               SÜRÜCÜ
@@ -224,7 +224,7 @@ export function RowEditorModal({
               onChange={(e) => setSurucu(e.target.value)}
               placeholder="Örn: YUSUF KÖROĞLU"
               maxLength={80}
-              className="w-full px-2.5 py-1.5 text-xs border rounded-[2px] outline-none"
+              className="w-full px-[4px] py-[2px] text-[11px] border rounded-[2px] outline-none"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-strong)',
@@ -234,9 +234,9 @@ export function RowEditorModal({
           </div>
 
           {dates.length > 0 && (
-            <div className="space-y-2.5 pt-1">
+            <div className="space-y-2.5 pt-[2px]">
               <div
-                className="text-xs font-semibold border-b pb-1"
+                className="text-[11px] font-semibold border-b pb-[2px]"
                 style={{
                   color: 'var(--text-secondary)',
                   borderColor: 'var(--border-subtle)',
@@ -248,7 +248,7 @@ export function RowEditorModal({
                 <div key={isoDate}>
                   <label
                     htmlFor={`row-entry-${isoDate}`}
-                    className="block text-xs font-mono-tabular font-medium mb-1"
+                    className="block text-[11px] font-mono-tabular font-medium mb-[2px]"
                     style={{ color: 'var(--text-secondary)' }}
                   >
                     {formatIsoToDisplay(isoDate)}
@@ -265,7 +265,7 @@ export function RowEditorModal({
                     }
                     placeholder="Örn: VAN GECE / KAYSERİ SABAH"
                     maxLength={160}
-                    className="w-full px-2.5 py-1.5 text-xs border rounded-[2px] outline-none"
+                    className="w-full px-[4px] py-[2px] text-[11px] border rounded-[2px] outline-none"
                     style={{
                       backgroundColor: 'var(--bg-elevated)',
                       borderColor: 'var(--border-strong)',
@@ -278,11 +278,11 @@ export function RowEditorModal({
           )}
 
           {/* MÜSAİTLİK */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-[2px]">
             <div>
               <label
                 htmlFor="row-musaitlik-select"
-                className="block text-xs font-medium mb-1"
+                className="block text-[11px] font-medium mb-[2px]"
                 style={{ color: 'var(--text-primary)' }}
               >
                 MÜSAİTLİK (Seçim)
@@ -294,7 +294,7 @@ export function RowEditorModal({
                   const val = e.target.value;
                   if (val !== '__CUSTOM__') setMusaitlik(val);
                 }}
-                className="w-full px-2.5 py-1.5 text-xs border rounded-[2px] outline-none"
+                className="w-full px-[4px] py-[2px] text-[11px] border rounded-[2px] outline-none"
                 style={{
                   backgroundColor: 'var(--bg-elevated)',
                   borderColor: 'var(--border-strong)',
@@ -316,7 +316,7 @@ export function RowEditorModal({
             <div>
               <label
                 htmlFor="row-musaitlik-input"
-                className="block text-xs font-medium mb-1"
+                className="block text-[11px] font-medium mb-[2px]"
                 style={{ color: 'var(--text-primary)' }}
               >
                 MÜSAİTLİK (Elle Giriş)
@@ -328,7 +328,7 @@ export function RowEditorModal({
                 onChange={(e) => setMusaitlik(e.target.value)}
                 placeholder="Örn: AKŞAM, GECE, SABAH"
                 maxLength={80}
-                className="w-full px-2.5 py-1.5 text-xs border rounded-[2px] outline-none"
+                className="w-full px-[4px] py-[2px] text-[11px] border rounded-[2px] outline-none"
                 style={{
                   backgroundColor: 'var(--bg-elevated)',
                   borderColor: 'var(--border-strong)',
@@ -340,16 +340,16 @@ export function RowEditorModal({
 
           {/* NOT (max 500) */}
           <div>
-            <div className="flex items-center justify-between mb-1">
+            <div className="flex items-center justify-between mb-[2px]">
               <label
                 htmlFor="row-not"
-                className="block text-xs font-medium"
+                className="block text-[11px] font-medium"
                 style={{ color: 'var(--text-primary)' }}
               >
                 NOT
               </label>
               <span
-                className="font-mono-tabular text-[11px]"
+                className="font-mono-tabular text-[10px]"
                 style={{ color: 'var(--text-muted)' }}
               >
                 {not.length} / {MAX_NOTE_LENGTH}
@@ -362,7 +362,7 @@ export function RowEditorModal({
               maxLength={MAX_NOTE_LENGTH}
               rows={3}
               placeholder="Araç veya sürücü hakkında not (en fazla 500 karakter)"
-              className="w-full px-2.5 py-1.5 text-xs border rounded-[2px] outline-none resize-y"
+              className="w-full px-[4px] py-[2px] text-[11px] border rounded-[2px] outline-none resize-y"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-strong)',
@@ -374,7 +374,7 @@ export function RowEditorModal({
           {error && (
             <p
               role="alert"
-              className="text-xs font-medium px-2.5 py-1.5 border rounded-[2px]"
+              className="text-[10px] font-medium px-[4px] py-[2px] border rounded-[2px]"
               style={{
                 backgroundColor: 'var(--danger-bg)',
                 borderColor: 'var(--danger-border)',
@@ -385,11 +385,11 @@ export function RowEditorModal({
             </p>
           )}
 
-          <div className="flex items-center justify-end gap-2 pt-2">
+          <div className="flex items-center justify-end gap-2 pt-[3px]">
             <button
               type="button"
               onClick={onClose}
-              className="px-3 py-1.5 text-xs font-medium border rounded-[2px] cursor-pointer"
+              className="px-[5px] py-[2px] text-[11px] font-medium border rounded-[2px] cursor-pointer"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 borderColor: 'var(--border-subtle)',
@@ -401,7 +401,7 @@ export function RowEditorModal({
             <button
               type="submit"
               disabled={submitting}
-              className="px-3.5 py-1.5 text-xs font-medium rounded-[2px] cursor-pointer disabled:opacity-50"
+              className="px-[6px] py-[2px] text-[11px] font-medium rounded-[2px] cursor-pointer disabled:opacity-50"
               style={{
                 backgroundColor: 'var(--accent)',
                 color: 'var(--accent-fg)',
