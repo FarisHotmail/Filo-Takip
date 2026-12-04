@@ -87,11 +87,11 @@ export function PinModal({ open, requiredActor = null, onSuccess, onCancel }: Pi
         </div>
 
         <form onSubmit={handleSubmit} className="p-[6px] space-y-3.5">
-          <p className="text-[10px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            {requiredActor
-              ? `MÜSAİTLİK sütununda değişiklik yapmak için yalnızca "${requiredActor}" parolası gereklidir.`
-              : 'Kazara veri değişikliğini önlemek için tablo salt-okunur moddadır. Ekleme, silme, güncelleme veya içe aktarma için yetkili parolayı girin.'}
-          </p>
+          {!requiredActor && (
+            <p className="text-[10px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              Kazara veri değişikliğini önlemek için tablo salt-okunur moddadır. Ekleme, silme, güncelleme veya içe aktarma için yetkili parolayı girin.
+            </p>
+          )}
 
           <div>
             <label
