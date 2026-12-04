@@ -1,0 +1,6 @@
+{
+  "name": "Filo Rota Takip",
+  "description": "Gerçek zamanlı filo plaka, sürücü ve 4 günlük sefer takip uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

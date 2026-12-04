@@ -1,0 +1,155 @@
+import { useEffect, useRef, useState } from 'react';
+import { KeyRound, X } from 'lucide-react';
+import type { EditActor } from '../types/tracking';
+import { resolveEditActor } from '../utils/authLock';
+
+interface PinModalProps {
+  open: boolean;
+  onSuccess: (actor: EditActor) => void;
+  onCancel: () => void;
+}
+
+export function PinModal({ open, onSuccess, onCancel }: PinModalProps) {
+  const [pin, setPin] = useState('');
+  const [error, setError] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (open) {
+      setPin('');
+      setError('');
+      setTimeout(() => inputRef.current?.focus(), 40);
+    }
+  }, [open]);
+
+  if (!open) return null;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const actor = resolveEditActor(pin);
+    if (actor) {
+      setError('');
+      onSuccess(actor);
+    } else {
+      setError('Geçersiz parola. Lütfen yetkili düzenleme parolasını girin.');
+    }
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pin-modal-title"
+    >
+      <div
+        className="w-full max-w-sm border rounded-[4px] shadow-xl overflow-hidden"
+        style={{
+          backgroundColor: 'var(--bg-surface)',
+          borderColor: 'var(--border-strong)',
+        }}
+      >
+        <div
+          className="px-4 py-3 border-b flex items-center justify-between"
+          style={{
+            backgroundColor: 'var(--bg-elevated)',
+            borderColor: 'var(--border-subtle)',
+          }}
+        >
+          <div className="flex items-center gap-2">
+            <KeyRound
+              className="w-4 h-4 shrink-0"
+              style={{ color: 'var(--accent)' }}
+              aria-hidden="true"
+            />
+            <h2
+              id="pin-modal-title"
+              className="text-sm font-semibold"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              Düzenleme Kilidi Doğrulaması
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={onCancel}
+            aria-label="Kilit penceresini kapat"
+            className="p-1 rounded-[2px] hover:opacity-75 cursor-pointer"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="p-4 space-y-3.5">
+          <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            Kazara veri değişikliğini önlemek için tablo salt-okunur moddadır. Ekleme,
+            silme, güncelleme veya içe aktarma için yetkili parolayı girin.
+          </p>
+
+          <div>
+            <label
+              htmlFor="edit-pin-input"
+              className="block text-xs font-medium mb-1.5"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              Düzenleme Parolası
+            </label>
+            <input
+              ref={inputRef}
+              id="edit-pin-input"
+              type="password"
+              value={pin}
+              onChange={(e) => {
+                setPin(e.target.value);
+                if (error) setError('');
+              }}
+              placeholder="Parolayı girin"
+              autoComplete="off"
+              className="w-full px-3 py-2 text-sm font-mono-tabular border rounded-[2px] outline-none"
+              style={{
+                backgroundColor: 'var(--bg-elevated)',
+                borderColor: error ? 'var(--danger)' : 'var(--border-strong)',
+                color: 'var(--text-primary)',
+              }}
+            />
+            {error && (
+              <p
+                role="alert"
+                className="mt-1.5 text-xs font-medium"
+                style={{ color: 'var(--danger)' }}
+              >
+                {error}
+              </p>
+            )}
+          </div>
+
+          <div className="flex items-center justify-end gap-2 pt-1">
+            <button
+              type="button"
+              onClick={onCancel}
+              className="px-3 py-1.5 text-xs font-medium border rounded-[2px] cursor-pointer"
+              style={{
+                backgroundColor: 'var(--bg-elevated)',
+                borderColor: 'var(--border-subtle)',
+                color: 'var(--text-secondary)',
+              }}
+            >
+              İptal
+            </button>
+            <button
+              type="submit"
+              className="px-3.5 py-1.5 text-xs font-medium rounded-[2px] cursor-pointer"
+              style={{
+                backgroundColor: 'var(--accent)',
+                color: 'var(--accent-fg)',
+              }}
+            >
+              Kilidi Aç
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}

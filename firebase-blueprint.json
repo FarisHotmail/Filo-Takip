@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "BoardMeta": {
+      "title": "BoardMeta",
+      "description": "Tracks up to 4 active chronological date columns (YYYY-MM-DD) for the logistics tracking table.",
+      "type": "object",
+      "properties": {
+        "dates": {
+          "type": "array",
+          "description": "Chronologically sorted YYYY-MM-DD date strings (maximum 4 entries)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40,
+          "description": "ISO 8601 timestamp of the latest column change."
+        }
+      },
+      "required": ["dates", "updatedAt"]
+    },
+    "VehicleRecord": {
+      "title": "VehicleRecord",
+      "description": "Single fleet vehicle row with fixed plate (PLAKA), driver (SÜRÜCÜ), row status, display order, date-keyed route entries, availability (MÜSAİTLİK), and notes (NOT).",
+      "type": "object",
+      "properties": {
+        "plaka": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 16,
+          "pattern": "^[A-Z0-9]+$",
+          "description": "Normalized Turkish vehicle plate identifier (e.g., 35BAB828)."
+        },
+        "surucu": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "Assigned driver full name."
+        },
+        "durum": {
+          "type": "string",
+          "enum": ["normal", "priority", "warning", "inactive"],
+          "description": "Row visual status classification."
+        },
+        "order": {
+          "type": "number",
+          "description": "Non-negative integer sort order."
+        },
+        "entries": {
+          "type": "object",
+          "description": "Map of YYYY-MM-DD date keys to route/shift text values (up to 4 date keys)."
+        },
+        "musaitlik": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "Vehicle availability for SABAH, AKŞAM, GECE shifts or custom availability note."
+        },
+        "not": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Notes regarding the vehicle or driver (max 500 characters)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40,
+          "description": "ISO 8601 timestamp of the latest row update."
+        }
+      },
+      "required": ["plaka", "surucu", "durum", "order", "entries", "musaitlik", "not", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Append-only chronological audit entry tracking which PIN actor modified which plate, date cell, availability, note, or column.",
+      "type": "object",
+      "properties": {
+        "actor": {
+          "type": "string",
+          "enum": ["ENLOG", "FASDAT"],
+          "maxLength": 32,
+          "description": "Authorized PIN identifier that unlocked the editing session."
+        },
+        "action": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Operation type identifier."
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Affected plate, plate + date, or date column."
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240,
+          "description": "Human-readable change summary."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40,
+          "description": "ISO 8601 timestamp when the change occurred."
+        }
+      },
+      "required": ["actor", "action", "target", "detail", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/board_meta/{metaId}": {
+      "schema": { "$ref": "#/entities/BoardMeta" },
+      "description": "Stores the global active date column list (main document)."
+    },
+    "/vehicles/{vehicleId}": {
+      "schema": { "$ref": "#/entities/VehicleRecord" },
+      "description": "Stores each vehicle row indexed by normalized PLAKA."
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Stores chronological audit trail of every data mutation."
+    }
+  }
+}
