@@ -78,10 +78,12 @@ export default function App() {
   const [activityLogs, setActivityLogs] = useState<ActivityLogRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [syncState, setSyncState] = useState<SyncState>('syncing');
+  const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null);
   const [bannerError, setBannerError] = useState<string | null>(null);
 
   // PIN gate + deferred action
   const [pinModalOpen, setPinModalOpen] = useState(false);
+  const [pinRequiredActor, setPinRequiredActor] = useState<EditActor | null>(null);
   const [pendingAction, setPendingAction] = useState<(() => void) | null>(null);
 
   // Modals
@@ -171,6 +173,9 @@ export default function App() {
       },
       onSyncState: (state) => {
         setSyncState(state);
+        if (state === 'synced') {
+          setLastSyncedAt(new Date());
+        }
       },
       onError: (err) => {
         setBannerError(err.message);
@@ -196,11 +201,26 @@ export default function App() {
       if (isUnlocked) {
         action();
       } else {
+        setPinRequiredActor(null);
         setPendingAction(() => action);
         setPinModalOpen(true);
       }
     },
     [isUnlocked]
+  );
+
+  const requireEnlogUnlock = useCallback(
+    (action: () => void) => {
+      const activeActor = editActor ?? getSessionActor();
+      if (isUnlocked && activeActor === 'ENLOG') {
+        action();
+      } else {
+        setPinRequiredActor('ENLOG');
+        setPendingAction(() => action);
+        setPinModalOpen(true);
+      }
+    },
+    [isUnlocked, editActor]
   );
 
   const handleToggleLock = () => {
@@ -209,6 +229,7 @@ export default function App() {
       setIsUnlocked(false);
       setEditActor(null);
     } else {
+      setPinRequiredActor(null);
       setPendingAction(null);
       setPinModalOpen(true);
     }
@@ -219,6 +240,7 @@ export default function App() {
     setIsUnlocked(true);
     setEditActor(actor);
     setPinModalOpen(false);
+    setPinRequiredActor(null);
     const deferred = pendingAction;
     setPendingAction(null);
     if (deferred) {
@@ -227,6 +249,7 @@ export default function App() {
   };
 
   const currentActor = (): EditActor => editActor ?? getSessionActor() ?? 'ENLOG';
+  const canEditAvailability = isUnlocked && (editActor ?? getSessionActor()) === 'ENLOG';
 
   // Single Row Save
   const handleSaveRow = async (vehicle: VehicleRecord, previousPlaka?: string) => {
@@ -269,8 +292,9 @@ export default function App() {
     });
   };
 
-  // MÜSAİTLİK Save (from inline dropdown or manual modal)
+  // MÜSAİTLİK Save (only ENLOG allowed)
   const handleSaveAvailability = async (vehicle: VehicleRecord, nextValue: string) => {
+    if ((editActor ?? getSessionActor()) !== 'ENLOG') return;
     const clean = nextValue.trim().toLocaleUpperCase('tr-TR').slice(0, 80);
     const prev = (vehicle.musaitlik ?? '').trim();
     if (prev === clean) return;
@@ -371,6 +395,8 @@ export default function App() {
       const existingMap = new Map(vehicles.map((v) => [v.plaka, v]));
       let maxOrder = vehicles.reduce((max, v) => Math.max(max, v.order), -1);
 
+      const allowAvailabilityImport = (editActor ?? getSessionActor()) === 'ENLOG';
+
       for (const row of preview.rows) {
         const existing = existingMap.get(row.plaka);
         if (existing) {
@@ -378,7 +404,7 @@ export default function App() {
             ...existing,
             surucu: row.surucu,
             entries: row.entries,
-            musaitlik: row.musaitlik,
+            musaitlik: allowAvailabilityImport ? row.musaitlik : existing.musaitlik,
             not: row.not,
             updatedAt: new Date().toISOString(),
           });
@@ -390,7 +416,7 @@ export default function App() {
             durum: row.durum,
             order: maxOrder,
             entries: row.entries,
-            musaitlik: row.musaitlik,
+            musaitlik: allowAvailabilityImport ? row.musaitlik : '',
             not: row.not,
             updatedAt: new Date().toISOString(),
           });
@@ -461,6 +487,7 @@ export default function App() {
     >
       <TopBar
         syncState={syncState}
+        lastSyncedAt={lastSyncedAt}
         isUnlocked={isUnlocked}
         editActor={editActor}
         theme={theme}
@@ -594,7 +621,7 @@ export default function App() {
               requireUnlock(() => setCellModal({ open: true, vehicle, isoDate }))
             }
             onEditAvailability={(vehicle) =>
-              requireUnlock(() => setAvailabilityModal({ open: true, vehicle }))
+              requireEnlogUnlock(() => setAvailabilityModal({ open: true, vehicle }))
             }
             onEditNote={(vehicle) =>
               requireUnlock(() => setNoteModal({ open: true, vehicle }))
@@ -621,16 +648,17 @@ export default function App() {
             totals={totals}
             viewMode={viewMode}
             isUnlocked={isUnlocked}
+            canEditAvailability={canEditAvailability}
             onEditCell={(vehicle, isoDate) =>
               requireUnlock(() => setCellModal({ open: true, vehicle, isoDate }))
             }
             onSelectAvailability={(vehicle, nextValue) =>
-              requireUnlock(() => {
+              requireEnlogUnlock(() => {
                 void handleSaveAvailability(vehicle, nextValue);
               })
             }
             onEditAvailabilityManual={(vehicle) =>
-              requireUnlock(() => setAvailabilityModal({ open: true, vehicle }))
+              requireEnlogUnlock(() => setAvailabilityModal({ open: true, vehicle }))
             }
             onEditNote={(vehicle) =>
               requireUnlock(() => setNoteModal({ open: true, vehicle }))
@@ -677,9 +705,11 @@ export default function App() {
       {/* Modals */}
       <PinModal
         open={pinModalOpen}
+        requiredActor={pinRequiredActor}
         onSuccess={handlePinSuccess}
         onCancel={() => {
           setPinModalOpen(false);
+          setPinRequiredActor(null);
           setPendingAction(null);
         }}
       />
@@ -708,6 +738,7 @@ export default function App() {
         initialVehicle={rowModal.vehicle}
         dates={dates}
         existingPlates={vehicles.map((v) => v.plaka)}
+        canEditAvailability={canEditAvailability}
         onSave={handleSaveRow}
         onClose={() => setRowModal({ open: false, mode: 'create', vehicle: null })}
       />

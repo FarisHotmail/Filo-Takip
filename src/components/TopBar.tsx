@@ -12,6 +12,7 @@ import { ThemeCustomizer } from './ThemeCustomizer';
 
 interface TopBarProps {
   syncState: SyncState;
+  lastSyncedAt: Date | null;
   isUnlocked: boolean;
   editActor: EditActor | null;
   theme: ThemeId;
@@ -31,8 +32,19 @@ const VIEW_MODES: Array<{ id: ViewMode; label: string }> = [
   { id: 'card', label: 'Kart' },
 ];
 
+function formatSyncDateTime(date: Date): string {
+  const dd = String(date.getDate()).padStart(2, '0');
+  const mm = String(date.getMonth() + 1).padStart(2, '0');
+  const yyyy = date.getFullYear();
+  const hh = String(date.getHours()).padStart(2, '0');
+  const min = String(date.getMinutes()).padStart(2, '0');
+  const ss = String(date.getSeconds()).padStart(2, '0');
+  return `${dd}.${mm}.${yyyy} - ${hh}:${min}:${ss}`;
+}
+
 export function TopBar({
   syncState,
+  lastSyncedAt,
   isUnlocked,
   editActor,
   theme,
@@ -46,6 +58,9 @@ export function TopBar({
 }: TopBarProps) {
   const renderSyncBadge = () => {
     if (syncState === 'synced') {
+      const syncTitle = lastSyncedAt
+        ? `Firebase senkronizasyonu aktif. (${formatSyncDateTime(lastSyncedAt)})`
+        : 'Firebase senkronizasyonu aktif.';
       return (
         <span
           className="inline-flex items-center gap-1.5 px-[3px] py-[2px] text-[10px] font-medium rounded-[2px] border whitespace-nowrap shrink-0"
@@ -54,7 +69,7 @@ export function TopBar({
             borderColor: 'var(--success-border)',
             color: 'var(--success-text)',
           }}
-          title="Firebase Firestore ile gerçek zamanlı senkronize"
+          title={syncTitle}
         >
           <Cloud className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span>Senkronize</span>

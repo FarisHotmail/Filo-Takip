@@ -5,11 +5,12 @@ import { resolveEditActor } from '../utils/authLock';
 
 interface PinModalProps {
   open: boolean;
+  requiredActor?: EditActor | null;
   onSuccess: (actor: EditActor) => void;
   onCancel: () => void;
 }
 
-export function PinModal({ open, onSuccess, onCancel }: PinModalProps) {
+export function PinModal({ open, requiredActor = null, onSuccess, onCancel }: PinModalProps) {
   const [pin, setPin] = useState('');
   const [error, setError] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -27,12 +28,16 @@ export function PinModal({ open, onSuccess, onCancel }: PinModalProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const actor = resolveEditActor(pin);
-    if (actor) {
-      setError('');
-      onSuccess(actor);
-    } else {
+    if (!actor) {
       setError('Geçersiz parola. Lütfen yetkili düzenleme parolasını girin.');
+      return;
     }
+    if (requiredActor && actor !== requiredActor) {
+      setError(`Bu işlem yalnızca ${requiredActor} parolası ile yapılabilir.`);
+      return;
+    }
+    setError('');
+    onSuccess(actor);
   };
 
   return (
@@ -83,8 +88,9 @@ export function PinModal({ open, onSuccess, onCancel }: PinModalProps) {
 
         <form onSubmit={handleSubmit} className="p-[6px] space-y-3.5">
           <p className="text-[10px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            Kazara veri değişikliğini önlemek için tablo salt-okunur moddadır. Ekleme,
-            silme, güncelleme veya içe aktarma için yetkili parolayı girin.
+            {requiredActor
+              ? `MÜSAİTLİK sütununda değişiklik yapmak için yalnızca "${requiredActor}" parolası gereklidir.`
+              : 'Kazara veri değişikliğini önlemek için tablo salt-okunur moddadır. Ekleme, silme, güncelleme veya içe aktarma için yetkili parolayı girin.'}
           </p>
 
           <div>

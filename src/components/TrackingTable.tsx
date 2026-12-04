@@ -10,6 +10,7 @@ interface TrackingTableProps {
   totals: Record<string, number>;
   viewMode: Exclude<ViewMode, 'card'>;
   isUnlocked: boolean;
+  canEditAvailability: boolean;
   onEditCell: (vehicle: VehicleRecord, isoDate: string) => void;
   onSelectAvailability: (vehicle: VehicleRecord, nextValue: string) => void;
   onEditAvailabilityManual: (vehicle: VehicleRecord) => void;
@@ -78,6 +79,7 @@ export function TrackingTable({
   totals,
   viewMode,
   isUnlocked,
+  canEditAvailability,
   onEditCell,
   onSelectAvailability,
   onEditAvailabilityManual,
@@ -334,7 +336,7 @@ export function TrackingTable({
                       borderColor: 'var(--border-subtle)',
                     }}
                   >
-                    {isUnlocked ? (
+                    {canEditAvailability ? (
                       <div className="flex items-center justify-between gap-1 px-[2px] py-0">
                         <select
                           aria-label={`${vehicle.plaka} müsaitlik seçimi`}
@@ -414,7 +416,11 @@ export function TrackingTable({
                         onClick={() => onEditAvailabilityManual(vehicle)}
                         aria-label={`${vehicle.plaka} müsaitlik durumunu düzenle`}
                         className={`w-full h-full text-left font-medium transition-opacity hover:opacity-85 cursor-pointer block ${cellPad}`}
-                        title="Düzenlemek için kilidi açın"
+                        title={
+                          isUnlocked
+                            ? 'MÜSAİTLİK değişikliği yalnızca ENLOG parolası ile yapılabilir'
+                            : 'Düzenlemek için ENLOG parolası ile kilidi açın'
+                        }
                       >
                         {availabilityVal ? (
                           <span className="block truncate max-w-[180px]">{availabilityVal}</span>

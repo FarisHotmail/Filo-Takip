@@ -13,6 +13,7 @@ interface RowEditorModalProps {
   initialVehicle: VehicleRecord | null;
   dates: string[];
   existingPlates: string[];
+  canEditAvailability: boolean;
   onSave: (vehicle: VehicleRecord, previousPlaka?: string) => Promise<void>;
   onClose: () => void;
 }
@@ -30,6 +31,7 @@ export function RowEditorModal({
   initialVehicle,
   dates,
   existingPlates,
+  canEditAvailability,
   onSave,
   onClose,
 }: RowEditorModalProps) {
@@ -90,13 +92,17 @@ export function RowEditorModal({
         if (val.length > 0) cleanedEntries[d] = val;
       }
 
+      const safeMusaitlik = canEditAvailability
+        ? musaitlik.trim().toLocaleUpperCase('tr-TR').slice(0, 80)
+        : (initialVehicle?.musaitlik ?? '').trim().toLocaleUpperCase('tr-TR').slice(0, 80);
+
       const payload: VehicleRecord = {
         plaka: cleanPlate,
         surucu: surucu.trim().toLocaleUpperCase('tr-TR').slice(0, 80),
         durum,
         order: initialVehicle?.order ?? existingPlates.length,
         entries: cleanedEntries,
-        musaitlik: musaitlik.trim().toLocaleUpperCase('tr-TR').slice(0, 80),
+        musaitlik: safeMusaitlik,
         not: not.trim().slice(0, MAX_NOTE_LENGTH),
         updatedAt: new Date().toISOString(),
       };
@@ -285,16 +291,17 @@ export function RowEditorModal({
                 className="block text-[11px] font-medium mb-[2px]"
                 style={{ color: 'var(--text-primary)' }}
               >
-                MÜSAİTLİK (Seçim)
+                MÜSAİTLİK (Seçim){!canEditAvailability ? ' · Yalnızca ENLOG' : ''}
               </label>
               <select
                 id="row-musaitlik-select"
+                disabled={!canEditAvailability}
                 value={isPresetAvailability ? musaitlik : musaitlik === '' ? '' : '__CUSTOM__'}
                 onChange={(e) => {
                   const val = e.target.value;
                   if (val !== '__CUSTOM__') setMusaitlik(val);
                 }}
-                className="w-full px-[4px] py-[2px] text-[11px] border rounded-[2px] outline-none"
+                className="w-full px-[4px] py-[2px] text-[11px] border rounded-[2px] outline-none disabled:opacity-55 disabled:cursor-not-allowed"
                 style={{
                   backgroundColor: 'var(--bg-elevated)',
                   borderColor: 'var(--border-strong)',
@@ -319,16 +326,21 @@ export function RowEditorModal({
                 className="block text-[11px] font-medium mb-[2px]"
                 style={{ color: 'var(--text-primary)' }}
               >
-                MÜSAİTLİK (Elle Giriş)
+                MÜSAİTLİK (Elle Giriş){!canEditAvailability ? ' · Yalnızca ENLOG' : ''}
               </label>
               <input
                 id="row-musaitlik-input"
                 type="text"
+                disabled={!canEditAvailability}
                 value={musaitlik}
                 onChange={(e) => setMusaitlik(e.target.value)}
-                placeholder="Örn: AKŞAM, GECE, SABAH"
+                placeholder={
+                  canEditAvailability
+                    ? 'Örn: AKŞAM, GECE, SABAH'
+                    : 'Yalnızca ENLOG parolası ile değiştirilebilir'
+                }
                 maxLength={80}
-                className="w-full px-[4px] py-[2px] text-[11px] border rounded-[2px] outline-none"
+                className="w-full px-[4px] py-[2px] text-[11px] border rounded-[2px] outline-none disabled:opacity-55 disabled:cursor-not-allowed"
                 style={{
                   backgroundColor: 'var(--bg-elevated)',
                   borderColor: 'var(--border-strong)',
