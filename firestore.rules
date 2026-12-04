@@ -112,13 +112,13 @@ service cloud.firestore {
       allow delete: if isValidId(vehicleId);
     }
 
-    // Public read-only, append-only audit trail
+    // Public read-only audit trail; schema-validated creates and ID-validated deletes (PIN-gated in app)
     match /activity_logs/{logId} {
       allow get: if isValidId(logId);
       allow list: if true;
       allow create: if isValidId(logId) && isValidActivityLog(incoming());
       allow update: if false;
-      allow delete: if false;
+      allow delete: if isValidId(logId);
     }
   }
 }

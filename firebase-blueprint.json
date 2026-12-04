@@ -72,7 +72,7 @@
     },
     "ActivityLog": {
       "title": "ActivityLog",
-      "description": "Append-only chronological audit entry tracking which PIN actor modified which plate, date cell, availability, note, or column.",
+      "description": "Chronological audit entry tracking which PIN actor modified which plate, date cell, availability, note, or column.",
       "type": "object",
       "properties": {
         "actor": {

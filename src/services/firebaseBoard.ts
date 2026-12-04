@@ -313,6 +313,8 @@ export function subscribeBoardData(callbacks: {
   };
 }
 
+export const ACTIVITY_LOG_LIMIT = 100;
+
 export function subscribeActivityLogs(
   onLogs: (logs: ActivityLogRecord[]) => void,
   onError: (err: Error) => void
@@ -320,7 +322,7 @@ export function subscribeActivityLogs(
   const q = query(
     collection(firestoreDb, 'activity_logs'),
     orderBy('createdAt', 'desc'),
-    limit(60)
+    limit(ACTIVITY_LOG_LIMIT)
   );
   return onSnapshot(
     q,
@@ -372,6 +374,26 @@ export async function recordActivityLog(entry: {
     await setDoc(doc(firestoreDb, 'activity_logs', logId), payload);
   } catch (error) {
     handleFirestoreError(error, OperationType.CREATE, `activity_logs/${logId}`);
+  }
+}
+
+export async function clearAllActivityLogs(): Promise<number> {
+  try {
+    const snap = await getDocs(collection(firestoreDb, 'activity_logs'));
+    if (snap.empty) return 0;
+
+    const docs = snap.docs;
+    const chunkSize = 400;
+    for (let i = 0; i < docs.length; i += chunkSize) {
+      const batch = writeBatch(firestoreDb);
+      for (const docSnap of docs.slice(i, i + chunkSize)) {
+        batch.delete(docSnap.ref);
+      }
+      await batch.commit();
+    }
+    return docs.length;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, 'activity_logs');
   }
 }
 

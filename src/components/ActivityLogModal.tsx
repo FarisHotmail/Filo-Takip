@@ -1,9 +1,11 @@
-import { History, X } from 'lucide-react';
+import { History, Trash2, X } from 'lucide-react';
+import { ACTIVITY_LOG_LIMIT } from '../services/firebaseBoard';
 import type { ActivityAction, ActivityLogRecord } from '../types/tracking';
 
 interface ActivityLogModalProps {
   open: boolean;
   logs: ActivityLogRecord[];
+  onClearAll: () => void;
   onClose: () => void;
 }
 
@@ -32,7 +34,7 @@ function formatLogTimestamp(iso: string): string {
   return `${dd}.${mm}.${yyyy} ${hh}:${min}:${ss}`;
 }
 
-export function ActivityLogModal({ open, logs, onClose }: ActivityLogModalProps) {
+export function ActivityLogModal({ open, logs, onClearAll, onClose }: ActivityLogModalProps) {
   if (!open) return null;
 
   return (
@@ -139,26 +141,45 @@ export function ActivityLogModal({ open, logs, onClose }: ActivityLogModalProps)
         </div>
 
         <div
-          className="px-[6px] py-[4px] border-t flex items-center justify-between text-[10px] shrink-0"
+          className="px-[6px] py-[4px] border-t flex items-center justify-between gap-2 text-[10px] shrink-0"
           style={{
             backgroundColor: 'var(--bg-elevated)',
             borderColor: 'var(--border-subtle)',
             color: 'var(--text-muted)',
           }}
         >
-          <span className="font-mono-tabular">Son {logs.length} işlem kronolojik listelenir</span>
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-[5px] py-[2px] text-[11px] font-medium border rounded-[2px] cursor-pointer"
-            style={{
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: 'var(--border-strong)',
-              color: 'var(--text-primary)',
-            }}
-          >
-            Kapat
-          </button>
+          <span className="font-mono-tabular">
+            Son {logs.length} / {ACTIVITY_LOG_LIMIT} işlem kronolojik listelenir
+          </span>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={onClearAll}
+              disabled={logs.length === 0}
+              data-testid="clear-activity-logs-btn"
+              className="inline-flex items-center gap-1 px-[5px] py-[2px] text-[11px] font-medium border rounded-[2px] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+              style={{
+                backgroundColor: 'var(--danger-bg)',
+                borderColor: 'var(--danger-border)',
+                color: 'var(--danger-text)',
+              }}
+            >
+              <Trash2 className="w-3 h-3 shrink-0" aria-hidden="true" />
+              <span>Tüm İşlemleri Sil</span>
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-[5px] py-[2px] text-[11px] font-medium border rounded-[2px] cursor-pointer"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-strong)',
+                color: 'var(--text-primary)',
+              }}
+            >
+              Kapat
+            </button>
+          </div>
         </div>
       </div>
     </div>

@@ -14,6 +14,7 @@ import { TopBar } from './components/TopBar';
 import { TrackingCardList } from './components/TrackingCardList';
 import { TrackingTable } from './components/TrackingTable';
 import {
+  clearAllActivityLogs,
   commitBoardDatesAndVehicles,
   deleteVehicleRecord,
   recordActivityLog,
@@ -118,7 +119,7 @@ export default function App() {
 
   const [deleteConfirm, setDeleteConfirm] = useState<{
     open: boolean;
-    kind: 'row' | 'date';
+    kind: 'row' | 'date' | 'activity_logs';
     targetId: string;
     title: string;
     description: string;
@@ -420,7 +421,7 @@ export default function App() {
     await applyMerge();
   };
 
-  // Delete Row or Date Column
+  // Delete Row, Date Column, or All Activity Logs
   const handleConfirmDelete = async () => {
     if (!deleteConfirm) return;
     if (deleteConfirm.kind === 'row') {
@@ -431,7 +432,7 @@ export default function App() {
         target: deleteConfirm.targetId,
         detail: 'Araç satırı kalıcı olarak silindi',
       });
-    } else {
+    } else if (deleteConfirm.kind === 'date') {
       const { dates: nextDates, vehicles: nextVehicles } = removeDateColumnFromState(
         dates,
         deleteConfirm.targetId,
@@ -444,6 +445,8 @@ export default function App() {
         target: formatIsoToDisplay(deleteConfirm.targetId),
         detail: 'Tarih sütunu ve altındaki kayıtlar silindi',
       });
+    } else {
+      await clearAllActivityLogs();
     }
     setDeleteConfirm(null);
   };
@@ -684,6 +687,18 @@ export default function App() {
       <ActivityLogModal
         open={activityModalOpen}
         logs={activityLogs}
+        onClearAll={() =>
+          requireUnlock(() =>
+            setDeleteConfirm({
+              open: true,
+              kind: 'activity_logs',
+              targetId: 'all',
+              title: 'Tüm Son İşlemleri Sil',
+              description:
+                'Son İşlemler geçmişindeki tüm kayıtlar veritabanından kalıcı olarak silinecek.',
+            })
+          )
+        }
         onClose={() => setActivityModalOpen(false)}
       />
 
